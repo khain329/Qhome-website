@@ -2,7 +2,7 @@
 /* Layout: "đi qua ô cửa vòm" — chữ Q trong logo là một ô cửa. Nền kem giấy, các dải nâu espresso như ánh đèn tối trong phòng. */
 @font-face{
   font-family:"1FTV HF Gesco";
-  src:url("fonts/1FTV-HF-Gesco.ttf") format("truetype");
+  src:url("fonts/1FTV-HF-Gesco.woff2") format("woff2"),url("fonts/1FTV-HF-Gesco.ttf") format("truetype");
   font-style:normal;
   font-weight:400;
   font-display:swap;
@@ -19,8 +19,9 @@
   --cream-on-dark:#F2E3CF;
   --muted-on-dark:#B8A28E;
 
-  --display:"Fraunces", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
-  --body:"Be Vietnam Pro", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  /* Toàn site dùng font thương hiệu 1FTV HF Gesco (chỉ có một độ đậm). Ký hiệu font thiếu (· – “ ” … → ₫) tự lấy từ Be Vietnam Pro. */
+  --display:"1FTV HF Gesco", "Be Vietnam Pro", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --body:"1FTV HF Gesco", "Be Vietnam Pro", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
 
   --gutter-l:max(16px, env(safe-area-inset-left, 0px));
   --gutter-r:max(16px, env(safe-area-inset-right, 0px));
@@ -29,7 +30,7 @@
   color-scheme:light;
 }
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
+html{-webkit-text-size-adjust:100%;font-synthesis:style}
 html.lenis,html.lenis body{height:auto}
 .lenis.lenis-smooth{scroll-behavior:auto!important}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.65;font-weight:400;overflow-x:hidden}

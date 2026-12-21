@@ -75,7 +75,8 @@ def head(title, desc, page='home', rooms_for=None, image=None):
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600&family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&display=swap">
+<link rel="preload" href="assets/fonts/1FTV-HF-Gesco.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500&display=swap">
 <link rel="stylesheet" href="assets/style.css">
 {extra}</head>
 '''
@@ -843,7 +844,7 @@ import base64
 def inline(html, keep):
     with open(f'{ROOT}/site/assets/fonts/1FTV-HF-Gesco.ttf', 'rb') as font:
         font_data = base64.b64encode(font.read()).decode()
-    css_inl = css.replace('url("fonts/1FTV-HF-Gesco.ttf")', f'url("data:font/ttf;base64,{font_data}")')
+    css_inl = css.replace('url("fonts/1FTV-HF-Gesco.woff2") format("woff2"),', '').replace('url("fonts/1FTV-HF-Gesco.ttf")', f'url("data:font/ttf;base64,{font_data}")')
     def sub(mo):
         f = mo.group(1)
         return 'url("data:image/webp;base64,' + base64.b64encode(open(f'{ROOT}/site/assets/img/{f}', 'rb').read()).decode() + '")'
