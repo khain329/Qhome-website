@@ -46,13 +46,13 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
 /* ---------- type ---------- */
 .eyebrow{font:500 12px/1.4 var(--body);letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
-.display{font-family:var(--display);font-weight:340;font-variation-settings:"opsz" 144;letter-spacing:-.02em;line-height:.98;text-wrap:balance;margin:0}
+.display{font-family:var(--display);font-weight:340;font-variation-settings:"opsz" 144;letter-spacing:-.01em;line-height:1.12;text-wrap:balance;margin:0}
 .display em{font-style:italic;font-weight:300;color:var(--wood)}
 h2.display{font-size:clamp(38px,6vw,76px)}
-h3{font-family:var(--display);font-weight:400;font-size:clamp(26px,3vw,34px);line-height:1.1;margin:0;letter-spacing:-.01em}
+h3{font-family:var(--display);font-weight:400;font-size:clamp(26px,3vw,34px);line-height:1.2;margin:0;letter-spacing:-.005em}
 p{margin:0}
 .lede{font-size:clamp(16px,1.4vw,18px);color:var(--muted);max-width:52ch}
-.line{display:block;overflow:hidden;padding-bottom:.08em;margin-bottom:-.08em}
+.line{display:block}
 .line>span{display:inline-block}
 
 /* ---------- buttons ---------- */
@@ -563,7 +563,7 @@ html.curtain-lock,html.curtain-lock body{overflow:hidden}
 .cw-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
 .cw-row,.cw-mess{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;padding:10px;border-radius:14px;transition:background .3s var(--ease)}
 .cw-row:hover,.cw-row:focus-visible,.cw-mess:hover,.cw-mess:focus-visible{background:var(--sand)}
-.cw-mess{margin-bottom:8px;background:color-mix(in srgb,var(--wood) 7%,var(--paper))}
+.cw-mess{margin-top:8px;background:color-mix(in srgb,var(--wood) 7%,var(--paper))}
 .cw-ic{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--d);color:#fff;flex:none}
 .cw-ic svg{width:18px;height:18px}
 .cw-ic-mess{background:var(--wood)}

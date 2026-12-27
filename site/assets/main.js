@@ -55,7 +55,7 @@
   let CONTENT = {}; try { CONTENT = JSON.parse(($('#qh-content') || {}).textContent || '{}') || {}; } catch (e) { CONTENT = {}; }
   ['img', 'txt'].forEach(kind => Object.keys(CONTENT[kind] || {}).forEach(k => applyEntry(kind, k, CONTENT[kind][k])));
 
-  const BR = [{"n": "01", "name": "Lê Đại Hành", "dist": "Phường Phú Thọ", "addr": "451 Lê Đại Hành, Phường Phú Thọ, TP.HCM", "phone": "0798539395", "phoneTxt": "0798 539 395", "map": "https://www.google.com/maps/search/?api=1&query=Q+Home+451+L%C3%AA+%C4%90%E1%BA%A1i+H%C3%A0nh%2C+Ph%C6%B0%E1%BB%9Dng+Ph%C3%BA+Th%E1%BB%8D%2C+TP.HCM", "c": "#6A3C00", "ink": "#FFFFFF", "t": "#6A3C00", "v": "cv-0", "rows": [["Standard", [240, 270, 50, 390, 750]], ["Deluxe", [270, 300, 50, 490, 850]]], "notes": ["Giảm 15% combo giờ từ thứ Hai đến thứ Sáu", "Giảm 15% combo qua đêm từ Chủ nhật đến thứ Năm"], "feat": [], "slug": "le-dai-hanh", "soon": true, "rooms": []}, {"n": "02", "name": "Sư Vạn Hạnh", "dist": "Phường Hòa Hưng", "addr": "662/19 Sư Vạn Hạnh, Phường Hòa Hưng, TP.HCM", "phone": "0797568685", "phoneTxt": "0797 568 685", "map": "https://maps.app.goo.gl/R53JXX4Lujo7iTA47", "c": "#112E50", "ink": "#FFFFFF", "t": "#112E50", "v": "cv-1", "rows": [["Deluxe", [290, 340, 70, 490, 850]], ["Premium", [320, 370, 70, 590, 950]], ["Suite", [350, 400, 70, 650, 1050]]], "notes": ["Giảm 15% combo giờ từ thứ Hai đến thứ Sáu", "Giảm 15% combo qua đêm từ Chủ nhật đến thứ Năm"], "feat": ["Netflix & YouTube, TV 75 inch", "Cửa sổ hoặc ban công", "Suite có bồn tắm nằm"], "slug": "su-van-hanh", "soon": false, "rooms": [{"no": "101", "tier": "Deluxe", "m2": 20, "ar": 0.707, "pv": "rp-1-0", "tv": "rt-1-0"}, {"no": "102", "tier": "Deluxe", "m2": 20, "ar": 0.707, "pv": "rp-1-1", "tv": "rt-1-1"}, {"no": "201", "tier": "Premium", "m2": 30, "ar": 0.707, "pv": "rp-1-2", "tv": "rt-1-2"}, {"no": "301", "tier": "Premium", "m2": 30, "ar": 0.707, "pv": "rp-1-3", "tv": "rt-1-3"}, {"no": "401", "tier": "Premium", "m2": 30, "ar": 0.707, "pv": "rp-1-4", "tv": "rt-1-4"}, {"no": "202", "tier": "Suite", "m2": 32, "ar": 0.707, "pv": "rp-1-5", "tv": "rt-1-5"}, {"no": "302", "tier": "Suite", "m2": 32, "ar": 0.707, "pv": "rp-1-6", "tv": "rt-1-6"}, {"no": "402", "tier": "Suite", "m2": 32, "ar": 0.707, "pv": "rp-1-7", "tv": "rt-1-7"}]}, {"n": "03", "name": "Thích Quảng Đức", "dist": "Phường Đức Nhuận", "addr": "Hẻm 3/37 Thích Quảng Đức, Phường Đức Nhuận, TP.HCM", "phone": "0797257357", "phoneTxt": "0797 257 357", "map": "https://maps.app.goo.gl/EyanVrqBs58NvM5U6", "c": "#70240D", "ink": "#FFFFFF", "t": "#70240D", "v": "cv-2", "rows": [["Standard", [220, 250, 50, 420, 750]], ["Deluxe", [250, 280, 50, 490, 850]], ["Premium", [280, 310, 50, 590, 950]]], "notes": ["Combo 2H, 3H theo bảng áp dụng thứ Bảy và Chủ nhật", "Giảm 15% combo qua đêm từ Chủ nhật đến thứ Năm"], "feat": ["Cửa sổ lớn, ban công cây xanh", "TV 65 inch, phòng 20m² có máy chiếu 100 inch", "Netflix & YouTube Premium", "Bếp chung, bãi đậu xe hơi", "Khu vườn có ghế ngồi"], "slug": "thich-quang-duc", "soon": false, "rooms": [{"no": "202", "tier": "Standard", "m2": 15, "ar": 1.0, "pv": "rp-2-0", "tv": "rt-2-0"}, {"no": "203", "tier": "Standard", "m2": 15, "ar": 1.0, "pv": "rp-2-1", "tv": "rt-2-1"}, {"no": "302", "tier": "Standard", "m2": 15, "ar": 1.0, "pv": "rp-2-2", "tv": "rt-2-2"}, {"no": "303", "tier": "Standard", "m2": 15, "ar": 1.0, "pv": "rp-2-3", "tv": "rt-2-3"}, {"no": "101", "tier": "Standard", "m2": 20, "ar": 0.703, "pv": "rp-2-4", "tv": "rt-2-4"}, {"no": "201", "tier": "Standard", "m2": 20, "ar": 0.704, "pv": "rp-2-5", "tv": "rt-2-5"}, {"no": "301", "tier": "Standard", "m2": 20, "ar": 0.706, "pv": "rp-2-6", "tv": "rt-2-6"}, {"no": "401", "tier": "Standard", "m2": 20, "ar": 0.706, "pv": "rp-2-7", "tv": "rt-2-7"}, {"no": "204", "tier": "Deluxe", "m2": 20, "ar": 1.0, "pv": "rp-2-8", "tv": "rt-2-8"}, {"no": "304", "tier": "Deluxe", "m2": 20, "ar": 1.0, "pv": "rp-2-9", "tv": "rt-2-9"}, {"no": "403", "tier": "Deluxe", "m2": 20, "ar": 1.0, "pv": "rp-2-10", "tv": "rt-2-10"}, {"no": "102", "tier": "Premium", "m2": 30, "ar": 1.0, "pv": "rp-2-11", "tv": "rt-2-11"}, {"no": "402", "tier": "Premium", "m2": 30, "ar": 1.0, "pv": "rp-2-12", "tv": "rt-2-12"}]}, {"n": "04", "name": "Ba Tháng Hai", "dist": "Phường Hòa Hưng", "addr": "436A/97 Ba Tháng Hai, Phường Hòa Hưng, TP.HCM", "phone": "0797577567", "phoneTxt": "0797 577 567", "map": "https://maps.app.goo.gl/ckAAprhXjgSqK65eA", "c": "#0C3120", "ink": "#FFFFFF", "t": "#0C3120", "v": "cv-3", "rows": [["Standard", [250, 300, 70, 390, 750]], ["Deluxe", [290, 340, 70, 490, 850]], ["Premium", [320, 370, 70, 590, 950]], ["Suite", [350, 400, 70, 650, 1050]]], "notes": ["Giảm 15% combo giờ từ thứ Hai đến thứ Sáu", "Giảm 15% combo qua đêm từ Chủ nhật đến thứ Năm"], "feat": ["Ban công", "Netflix & YouTube, TV 70 inch", "Suite 401 có bồn tắm nằm"], "slug": "ba-thang-hai", "soon": false, "rooms": [{"no": "303", "tier": "Standard", "m2": 15, "ar": 0.707, "pv": "rp-3-0", "tv": "rt-3-0"}, {"no": "101", "tier": "Deluxe", "m2": 25, "ar": 0.707, "pv": "rp-3-1", "tv": "rt-3-1"}, {"no": "301", "tier": "Deluxe", "m2": 25, "ar": 0.707, "pv": "rp-3-2", "tv": "rt-3-2"}, {"no": "102", "tier": "Premium", "m2": 30, "ar": 0.707, "pv": "rp-3-3", "tv": "rt-3-3"}, {"no": "201", "tier": "Premium", "m2": 25, "ar": 0.707, "pv": "rp-3-4", "tv": "rt-3-4"}, {"no": "202", "tier": "Premium", "m2": 30, "ar": 0.707, "pv": "rp-3-5", "tv": "rt-3-5"}, {"no": "302", "tier": "Premium", "m2": 30, "ar": 0.707, "pv": "rp-3-6", "tv": "rt-3-6"}, {"no": "402", "tier": "Premium", "m2": 30, "ar": 0.707, "pv": "rp-3-7", "tv": "rt-3-7"}, {"no": "401", "tier": "Suite", "m2": 30, "ar": 0.707, "pv": "rp-3-8", "tv": "rt-3-8"}]}, {"n": "05", "name": "Bàu Cát", "dist": "Phường Tân Bình", "addr": "12 Bàu Cát 3, Phường Tân Bình, TP.HCM", "phone": "0795509579", "phoneTxt": "0795 509 579", "map": "https://maps.app.goo.gl/VEbDCYMoTWhVDDp36", "c": "#C8930E", "ink": "#FFFFFF", "t": "#C8930E", "v": "cv-4", "rows": [["Deluxe", [290, 340, 50, 450, 850]], ["Premium", [320, 370, 50, 490, 950]]], "notes": ["Combo 2H, 3H theo bảng áp dụng thứ Bảy và Chủ nhật", "Giảm 15% combo qua đêm từ Chủ nhật đến thứ Năm"], "feat": ["Cửa sổ", "TV 65 inch", "Phòng tắm đứng"], "slug": "bau-cat", "soon": false, "rooms": [{"no": "101", "tier": "Deluxe", "m2": null, "ar": 0.8, "pv": "rp-4-0", "tv": "rt-4-0"}, {"no": "103", "tier": "Deluxe", "m2": null, "ar": 0.8, "pv": "rp-4-1", "tv": "rt-4-1"}, {"no": "201", "tier": "Deluxe", "m2": null, "ar": 0.8, "pv": "rp-4-2", "tv": "rt-4-2"}, {"no": "203", "tier": "Deluxe", "m2": null, "ar": 0.8, "pv": "rp-4-3", "tv": "rt-4-3"}, {"no": "102", "tier": "Premium", "m2": null, "ar": 0.8, "pv": "rp-4-4", "tv": "rt-4-4"}, {"no": "104", "tier": "Premium", "m2": null, "ar": 0.8, "pv": "rp-4-5", "tv": "rt-4-5"}, {"no": "202", "tier": "Premium", "m2": null, "ar": 0.8, "pv": "rp-4-6", "tv": "rt-4-6"}, {"no": "204", "tier": "Premium", "m2": null, "ar": 0.8, "pv": "rp-4-7", "tv": "rt-4-7"}, {"no": "302", "tier": "Premium", "m2": null, "ar": 0.8, "pv": "rp-4-8", "tv": "rt-4-8"}, {"no": "304", "tier": "Premium", "m2": null, "ar": 0.8, "pv": "rp-4-9", "tv": "rt-4-9"}]}];
+  const BR = [{"n": "01", "name": "Lê Đại Hành", "dist": "Phường Phú Thọ", "addr": "451 Lê Đại Hành, Phường Phú Thọ, TP.HCM", "phone": "0798539395", "phoneTxt": "0798 539 395", "map": "https://www.google.com/maps/search/?api=1&query=Q+Home+451+L%C3%AA+%C4%90%E1%BA%A1i+H%C3%A0nh%2C+Ph%C6%B0%E1%BB%9Dng+Ph%C3%BA+Th%E1%BB%8D%2C+TP.HCM", "c": "#6A3C00", "ink": "#FFFFFF", "t": "#6A3C00", "v": "cv-0", "rows": [["Deluxe", [290, 340, 50, 450, 850]], ["Premium", [320, 370, 50, 490, 950]]], "notes": ["Giảm 15% combo giờ từ thứ Hai đến thứ Sáu", "Giảm 15% combo qua đêm từ Chủ nhật đến thứ Năm"], "feat": ["Smart TV 65 inch", "Sofa riêng"], "slug": "le-dai-hanh", "soon": false, "rooms": [{"no": "101", "tier": "Diện mạo mới", "m2": null, "ar": 0.75, "pv": "rp-0-0", "tv": "rt-0-0"}, {"no": "102", "tier": "Diện mạo mới", "m2": null, "ar": 0.75, "pv": "rp-0-1", "tv": "rt-0-1"}, {"no": "103", "tier": "Diện mạo mới", "m2": null, "ar": 0.75, "pv": "rp-0-2", "tv": "rt-0-2"}, {"no": "201", "tier": "Diện mạo mới", "m2": null, "ar": 0.75, "pv": "rp-0-3", "tv": "rt-0-3"}, {"no": "302", "tier": "Diện mạo mới", "m2": null, "ar": 0.75, "pv": "rp-0-4", "tv": "rt-0-4"}]}, {"n": "02", "name": "Sư Vạn Hạnh", "dist": "Phường Hòa Hưng", "addr": "662/19 Sư Vạn Hạnh, Phường Hòa Hưng, TP.HCM", "phone": "0797568685", "phoneTxt": "0797 568 685", "map": "https://maps.app.goo.gl/R53JXX4Lujo7iTA47", "c": "#112E50", "ink": "#FFFFFF", "t": "#112E50", "v": "cv-1", "rows": [["Deluxe", [290, 340, 70, 490, 850]], ["Premium", [320, 370, 70, 590, 950]], ["Suite", [350, 400, 70, 650, 1050]]], "notes": ["Giảm 15% combo giờ từ thứ Hai đến thứ Sáu", "Giảm 15% combo qua đêm từ Chủ nhật đến thứ Năm"], "feat": ["Netflix & YouTube", "TV 75 inch", "Cửa sổ hoặc ban công", "Suite có bồn tắm thư giãn"], "slug": "su-van-hanh", "soon": false, "rooms": [{"no": "101", "tier": "Deluxe", "m2": 20, "ar": 0.75, "pv": "rp-1-0", "tv": "rt-1-0"}, {"no": "102", "tier": "Deluxe", "m2": 20, "ar": 0.562, "pv": "rp-1-1", "tv": "rt-1-1"}, {"no": "201", "tier": "Premium", "m2": 30, "ar": 0.562, "pv": "rp-1-2", "tv": "rt-1-2"}, {"no": "301", "tier": "Premium", "m2": 30, "ar": 0.562, "pv": "rp-1-3", "tv": "rt-1-3"}, {"no": "401", "tier": "Premium", "m2": 30, "ar": 0.75, "pv": "rp-1-4", "tv": "rt-1-4"}, {"no": "202", "tier": "Suite", "m2": 32, "ar": 0.75, "pv": "rp-1-5", "tv": "rt-1-5"}, {"no": "302", "tier": "Suite", "m2": 32, "ar": 0.707, "pv": "rp-1-6", "tv": "rt-1-6"}, {"no": "402", "tier": "Suite", "m2": 32, "ar": 0.75, "pv": "rp-1-7", "tv": "rt-1-7"}]}, {"n": "03", "name": "Thích Quảng Đức", "dist": "Phường Đức Nhuận", "addr": "Hẻm 3/37 Thích Quảng Đức, Phường Đức Nhuận, TP.HCM", "phone": "0797257357", "phoneTxt": "0797 257 357", "map": "https://maps.app.goo.gl/EyanVrqBs58NvM5U6", "c": "#70240D", "ink": "#FFFFFF", "t": "#70240D", "v": "cv-2", "rows": [["Standard", [220, 250, 50, 420, 750]], ["Deluxe", [250, 280, 50, 490, 850]], ["Premium", [280, 310, 50, 590, 950]]], "notes": ["Giảm 15% combo giờ từ thứ Hai đến thứ Sáu", "Giảm 15% combo qua đêm từ Chủ nhật đến thứ Năm"], "feat": ["Cửa sổ lớn, ban công cây xanh", "TV 65 inch", "Phòng 20m² có máy chiếu 100 inch", "Netflix & YouTube Premium", "Bãi đậu xe hơi"], "slug": "thich-quang-duc", "soon": false, "rooms": [{"no": "202", "tier": "Standard", "m2": 15, "ar": 0.75, "pv": "rp-2-0", "tv": "rt-2-0"}, {"no": "203", "tier": "Standard", "m2": 15, "ar": 0.75, "pv": "rp-2-1", "tv": "rt-2-1"}, {"no": "302", "tier": "Standard", "m2": 15, "ar": 0.562, "pv": "rp-2-2", "tv": "rt-2-2"}, {"no": "303", "tier": "Standard", "m2": 15, "ar": 0.562, "pv": "rp-2-3", "tv": "rt-2-3"}, {"no": "101", "tier": "Standard", "m2": 20, "ar": 0.703, "pv": "rp-2-4", "tv": "rt-2-4"}, {"no": "201", "tier": "Standard", "m2": 20, "ar": 0.75, "pv": "rp-2-5", "tv": "rt-2-5"}, {"no": "301", "tier": "Standard", "m2": 20, "ar": 0.562, "pv": "rp-2-6", "tv": "rt-2-6"}, {"no": "401", "tier": "Standard", "m2": 20, "ar": 0.562, "pv": "rp-2-7", "tv": "rt-2-7"}, {"no": "204", "tier": "Deluxe", "m2": 20, "ar": 1.0, "pv": "rp-2-8", "tv": "rt-2-8"}, {"no": "304", "tier": "Deluxe", "m2": 20, "ar": 0.562, "pv": "rp-2-9", "tv": "rt-2-9"}, {"no": "403", "tier": "Deluxe", "m2": 20, "ar": 0.75, "pv": "rp-2-10", "tv": "rt-2-10"}, {"no": "102", "tier": "Premium", "m2": 30, "ar": 0.75, "pv": "rp-2-11", "tv": "rt-2-11"}, {"no": "402", "tier": "Premium", "m2": 30, "ar": 0.75, "pv": "rp-2-12", "tv": "rt-2-12"}]}, {"n": "04", "name": "Ba Tháng Hai", "dist": "Phường Hòa Hưng", "addr": "436A/97 Ba Tháng Hai, Phường Hòa Hưng, TP.HCM", "phone": "0797577567", "phoneTxt": "0797 577 567", "map": "https://maps.app.goo.gl/ckAAprhXjgSqK65eA", "c": "#0C3120", "ink": "#FFFFFF", "t": "#0C3120", "v": "cv-3", "rows": [["Standard", [250, 300, 70, 390, 750]], ["Deluxe", [290, 340, 70, 490, 850]], ["Premium", [320, 370, 70, 590, 950]], ["Suite", [350, 400, 70, 650, 1050]]], "notes": ["Giảm 15% combo giờ từ thứ Hai đến thứ Sáu", "Giảm 15% combo qua đêm từ Chủ nhật đến thứ Năm"], "feat": ["Ban công", "Netflix & YouTube", "TV 70 inch", "Suite 401 có bồn tắm thư giãn"], "slug": "ba-thang-hai", "soon": false, "rooms": [{"no": "303", "tier": "Standard", "m2": 15, "ar": 0.562, "pv": "rp-3-0", "tv": "rt-3-0"}, {"no": "101", "tier": "Deluxe", "m2": 25, "ar": 0.667, "pv": "rp-3-1", "tv": "rt-3-1"}, {"no": "301", "tier": "Deluxe", "m2": 25, "ar": 0.707, "pv": "rp-3-2", "tv": "rt-3-2"}, {"no": "102", "tier": "Premium", "m2": 30, "ar": 0.562, "pv": "rp-3-3", "tv": "rt-3-3"}, {"no": "201", "tier": "Premium", "m2": 25, "ar": 0.562, "pv": "rp-3-4", "tv": "rt-3-4"}, {"no": "202", "tier": "Premium", "m2": 30, "ar": 0.707, "pv": "rp-3-5", "tv": "rt-3-5"}, {"no": "302", "tier": "Premium", "m2": 30, "ar": 0.562, "pv": "rp-3-6", "tv": "rt-3-6"}, {"no": "402", "tier": "Premium", "m2": 30, "ar": 0.562, "pv": "rp-3-7", "tv": "rt-3-7"}, {"no": "401", "tier": "Suite", "m2": 30, "ar": 0.562, "pv": "rp-3-8", "tv": "rt-3-8"}]}, {"n": "05", "name": "Bàu Cát", "dist": "Phường Tân Bình", "addr": "12 Bàu Cát 3, Phường Tân Bình, TP.HCM", "phone": "0795509579", "phoneTxt": "0795 509 579", "map": "https://maps.app.goo.gl/VEbDCYMoTWhVDDp36", "c": "#C8930E", "ink": "#FFFFFF", "t": "#C8930E", "v": "cv-4", "rows": [["Deluxe", [290, 340, 70, 450, 850]], ["Premium", [320, 370, 70, 490, 950]]], "notes": ["Giảm 15% combo giờ từ thứ Hai đến thứ Sáu", "Giảm 15% combo qua đêm từ Chủ nhật đến thứ Năm"], "feat": ["Cửa sổ", "TV 65 inch", "Phòng tắm đứng"], "slug": "bau-cat", "soon": false, "rooms": [{"no": "101", "tier": "Deluxe", "m2": null, "ar": 0.562, "pv": "rp-4-0", "tv": "rt-4-0"}, {"no": "103", "tier": "Deluxe", "m2": null, "ar": 0.8, "pv": "rp-4-1", "tv": "rt-4-1"}, {"no": "201", "tier": "Deluxe", "m2": null, "ar": 0.75, "pv": "rp-4-2", "tv": "rt-4-2"}, {"no": "203", "tier": "Deluxe", "m2": null, "ar": 0.8, "pv": "rp-4-3", "tv": "rt-4-3"}, {"no": "102", "tier": "Premium", "m2": null, "ar": 0.75, "pv": "rp-4-4", "tv": "rt-4-4"}, {"no": "104", "tier": "Premium", "m2": null, "ar": 0.562, "pv": "rp-4-5", "tv": "rt-4-5"}, {"no": "202", "tier": "Premium", "m2": null, "ar": 0.75, "pv": "rp-4-6", "tv": "rt-4-6"}, {"no": "204", "tier": "Premium", "m2": null, "ar": 0.75, "pv": "rp-4-7", "tv": "rt-4-7"}, {"no": "302", "tier": "Premium", "m2": null, "ar": 0.8, "pv": "rp-4-8", "tv": "rt-4-8"}, {"no": "304", "tier": "Premium", "m2": null, "ar": 0.75, "pv": "rp-4-9", "tv": "rt-4-9"}]}];
 
   /* ---------- toast & sao chép số ---------- */
   const toast = $('#toast'); let tt;
@@ -67,24 +67,17 @@
     try { navigator.clipboard.writeText(num).then(() => say('Đã sao chép ' + nice), fallback); } catch (err) { fallback(); }
   });
 
-  /* ---------- cuộn mượt ---------- */
-  let lenis = null;
-  if (!reduce && window.Lenis) {
-    lenis = new Lenis({ duration: 1.15, smoothWheel: true });
-    if (hasGsap) { lenis.on('scroll', ScrollTrigger.update); gsap.ticker.add(t => lenis.raf(t * 1000)); gsap.ticker.lagSmoothing(0); }
-    else { const raf = t => { lenis.raf(t); requestAnimationFrame(raf); }; requestAnimationFrame(raf); }
-  }
+  /* ---------- cuộn trang: dùng cuộn gốc của trình duyệt để không bị khựng ---------- */
   function goTo(hash, immediate){
     const top = hash === '#top'; const el = top ? document.body : $(hash); if (!el) return;
-    if (lenis) lenis.scrollTo(top ? 0 : el, { offset: HEADER_OFFSET, immediate: !!immediate });
-    else if (top) scrollTo({ top: 0, behavior: reduce || immediate ? 'auto' : 'smooth' });
+    if (top) scrollTo({ top: 0, behavior: reduce || immediate ? 'auto' : 'smooth' });
     else { const y = el.getBoundingClientRect().top + scrollY + HEADER_OFFSET; scrollTo({ top: y, behavior: reduce || immediate ? 'auto' : 'smooth' }); }
   }
 
   /* ---------- header: luôn hiện, đổi nền khi cuộn ---------- */
   const header = $('header.site');
   const onScroll = y => header && header.classList.toggle('scrolled', y > 20);
-  if (lenis) lenis.on('scroll', e => onScroll(e.scroll)); else addEventListener('scroll', () => onScroll(scrollY), { passive: true });
+  addEventListener('scroll', () => onScroll(scrollY), { passive: true });
   onScroll(scrollY);
 
   /* ---------- menu điện thoại ---------- */
@@ -94,7 +87,6 @@
     root.classList.toggle('menu-open', open);
     burger.setAttribute('aria-expanded', open); burger.setAttribute('aria-label', open ? 'Đóng menu' : 'Mở menu');
     menu.setAttribute('aria-hidden', !open);
-    if (lenis) open ? lenis.stop() : lenis.start();
     if (open && hasGsap && !reduce) gsap.from('#mobile-menu nav > a, #mobile-menu nav > button', { yPercent: 60, opacity: 0, stagger: .06, duration: .7, delay: .25, ease: 'power3.out' });
   }
   if (burger) burger.addEventListener('click', () => setMenu(!root.classList.contains('menu-open')));
@@ -144,7 +136,10 @@
   }
   if (cwBtns.call) {
     Object.keys(cwBtns).forEach(k => cwBtns[k].addEventListener('click', e => { e.stopPropagation(); cwSet(cwOpen === k ? null : k); }));
-    if (cwBook) cwBook.addEventListener('click', () => cwSet(cwOpen === 'chat' ? null : 'chat', cwBook));
+    if (cwBook) cwBook.addEventListener('click', () => {
+      const here = page === 'branch' ? BR[+(document.body.dataset.branch || 0)] : null; /* đang ở trang chi nhánh nào thì mở thẳng Zalo chi nhánh đó */
+      if (here && here.phone) { track('zalo', here.name, 'https://zalo.me/' + here.phone); window.open('https://zalo.me/' + here.phone, '_blank', 'noopener'); return; }
+      cwSet(cwOpen === 'chat' ? null : 'chat', cwBook); });
     $$('[data-cw-close]').forEach(b => b.addEventListener('click', cwClose));
     document.addEventListener('click', e => { if (cwOpen && !e.target.closest('#cw')) cwSet(null); });
     $$('[data-open-cw]').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); cwSet(b.dataset.openCw); }));
@@ -160,7 +155,7 @@
     $('#brPanel').setAttribute('aria-labelledby', 'brTab' + i);
     brSec.style.setProperty('--brc', b.c); brSec.style.setProperty('--bron', b.ink); brSec.style.setProperty('--brt', b.t);
     $('#brNo').textContent = 'Chi nhánh ' + b.n + ' · ' + b.dist; $('#brName').textContent = b.name; $('#brAddr').textContent = b.addr;
-    $('#brPhone').textContent = b.phoneTxt; $('#brCopy').dataset.copy = b.phone; $('#brCall').href = 'tel:' + b.phone; $('#brMap').href = b.map; const bp = $('#brPage'); if (bp) { bp.href = b.slug + '.html'; bp.textContent = !b.soon ? 'Xem trang chi nhánh' : 'Trang chi nhánh (sắp ra mắt)'; }
+    $('#brPhone').textContent = b.phoneTxt; $('#brCopy').dataset.copy = b.phone; $('#brCall').href = 'tel:' + b.phone; $('#brMap').href = b.map; $('#brZalo').href = 'https://zalo.me/' + b.phone; const bp = $('#brPage'); if (bp) { bp.href = b.slug + '.html'; bp.textContent = !b.soon ? 'Xem phòng & giá' : 'Trang chi nhánh'; }
     $('#brPh').dataset.v = b.v; $('#brPhLabel').hidden = true; $('#brPhCap').textContent = 'Ảnh thật: chi nhánh ' + b.name;
     $('#brCapName').textContent = b.name;
     $('#brRows').innerHTML = b.rows.map(r => '<tr><th scope="row">' + r[0] + '</th>' + r[1].map(x => '<td>' + money(x) + '</td>').join('') + '</tr>').join('');
@@ -182,7 +177,7 @@
     const rooms = b.rooms || [];
     if ($('#brRoomCount')) $('#brRoomCount').textContent = rooms.length ? rooms.length + ' phòng' : '';
     if (!rooms.length) { wrap.innerHTML = '<p class="br-empty">Ảnh và danh sách phòng của chi nhánh này đang được cập nhật. Gọi hotline để hỏi phòng trống.</p>'; return; }
-    wrap.innerHTML = TIERS.filter(t => rooms.some(r => r.tier === t)).map(t =>
+    wrap.innerHTML = TIERS.concat([...new Set(rooms.map(r => r.tier))].filter(t => !TIERS.includes(t))).filter(t => rooms.some(r => r.tier === t)).map(t =>
       '<div class="rgroup"><p class="rgroup-t">' + t + '</p><div class="rgrid">' +
       rooms.map((r, i) => r.tier !== t ? '' :
         '<button class="rtile" type="button" data-room="' + i + '" aria-label="Xem phòng ' + r.no + ', ' + r.tier + (r.m2 ? ', ' + r.m2 + ' mét vuông' : '') + '">' +
@@ -228,7 +223,7 @@
   }, true);
 
   /* ---------- nút lên đầu trang ---------- */
-  $$('[data-top]').forEach(b => b.addEventListener('click', () => { if (lenis) lenis.scrollTo(0, { duration: 1.6 }); else scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); setTimeout(() => { const f = $('.brand'); if (f) f.focus({ preventScroll: true }); }, 900); }));
+  $$('[data-top]').forEach(b => b.addEventListener('click', () => { scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); setTimeout(() => { const f = $('.brand'); if (f) f.focus({ preventScroll: true }); }, 900); }));
 
   /* ---------- video hậu trường (trang Câu chuyện): tự phát không tiếng khi cuộn tới ---------- */
   const sVid = $('#sVid');
@@ -366,14 +361,14 @@
       }).join('') || '<p class="br-empty">Ảnh phòng của chi nhánh này đang được cập nhật.</p>';
       sheet.hidden = false; panel.scrollTop = 0;
       requestAnimationFrame(() => requestAnimationFrame(() => sheet.classList.add('open')));
-      root.classList.add('sheet-open'); if (lenis) lenis.stop();
+      root.classList.add('sheet-open');
       try { history.replaceState(null, '', '#' + b.slug); } catch (e) {}
       setTimeout(() => $('#rsClose').focus({ preventScroll: true }), 80);
       if (hasGsap && !reduce) gsap.from($$('.rtile', sheet), { y: 18, opacity: 0, duration: .55, stagger: .03, ease: 'power3.out', delay: .3, clearProps: 'all' });
     }
     function closeSheet(){
       if (!sheetIsOpen()) return;
-      sheet.classList.remove('open'); root.classList.remove('sheet-open'); if (lenis) lenis.start();
+      sheet.classList.remove('open'); root.classList.remove('sheet-open');
       setTimeout(() => { if (!sheetIsOpen()) sheet.hidden = true; }, 700);
       try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
       if (sheetFrom) sheetFrom.focus({ preventScroll: true });
@@ -428,8 +423,8 @@
     lbZalo.dataset.contactBranch = lbFacebook.dataset.contactBranch = branch?.name || '';
     if (hasGsap && !reduce) gsap.fromTo(img, { scale: .96, opacity: 0 }, { scale: 1, opacity: 1, duration: .5, ease: 'power3.out' });
   }
-  function openLb(list, i, from){ if (!lb) return; lbList = list; lbFrom = from || null; lbShow(i); lb.classList.add('open'); if (lenis) lenis.stop(); $('#lbClose').focus(); }
-  function closeLb(){ lb.classList.remove('open'); if (lenis && !root.classList.contains('sheet-open')) lenis.start(); if (lbFrom) lbFrom.focus(); }
+  function openLb(list, i, from){ if (!lb) return; lbList = list; lbFrom = from || null; lbShow(i); lb.classList.add('open'); root.classList.add('lb-lock'); $('#lbClose').focus(); }
+  function closeLb(){ lb.classList.remove('open'); root.classList.remove('lb-lock'); if (lbFrom) lbFrom.focus(); }
   const lbOpen = () => !!lb && lb.classList.contains('open');
   const lbKey = e => {
     if (e.key === 'Escape') closeLb();
@@ -478,16 +473,19 @@
   if (curtain) {
     let anims = [], timers = [];
     const clear = () => { anims.forEach(a => { try { a.cancel(); } catch (e) {} }); anims = []; timers.forEach(clearTimeout); timers = []; };
+    let openCurtain = null;
     const showCurtain = () => {
-      clear(); curtain.classList.remove('open', 'gone', 'js'); root.classList.add('curtain-lock'); if (lenis) lenis.stop();
+      clear(); curtain.classList.remove('open', 'gone', 'js'); root.classList.add('curtain-lock');
       setTimeout(() => $('#curtainBtn').focus({ preventScroll: true }), 50);
+      timers.push(setTimeout(openCurtain, reduce ? 300 : 1100)); /* rèm tự mở, không bắt khách bấm */
     };
-    const openCurtain = () => {
+    openCurtain = () => {
       if (curtain.classList.contains('open')) return;
+      timers.forEach(clearTimeout); timers = [];
       try { sessionStorage.setItem('qh-curtain', '1'); } catch (e) {}
       const canAnim = typeof curtain.animate === 'function';
-      const dur = reduce ? 950 : 1800, stagger = reduce ? 0 : 1;
-      const unlockAt = reduce ? 650 : 1250, fadeAt = reduce ? 900 : 1900;
+      const dur = reduce ? 600 : 1200, stagger = reduce ? 0 : 1;
+      const unlockAt = reduce ? 200 : 350, fadeAt = reduce ? 500 : 1050;
       if (canAnim) {
         curtain.classList.add('js');
         const vw = window.innerWidth / 100, ease = 'cubic-bezier(.62,0,.22,1)';
@@ -501,7 +499,7 @@
         $$('.c-side', curtain).forEach(sd => anims.push(sd.animate([{ backgroundColor: '#E3D6C2' }, { backgroundColor: 'rgba(227,214,194,0)' }], { duration: 250, fill: 'forwards' })));
       }
       curtain.classList.add('open');
-      timers.push(setTimeout(() => { root.classList.remove('curtain-lock'); if (lenis) lenis.start(); afterCurtain(); }, unlockAt));
+      timers.push(setTimeout(() => { root.classList.remove('curtain-lock'); afterCurtain(); }, unlockAt));
       timers.push(setTimeout(() => {
         if (canAnim) { const a = curtain.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 700, easing: 'ease-out', fill: 'forwards' }); anims.push(a); a.onfinish = () => curtain.classList.add('gone'); }
         else curtain.classList.add('gone');
@@ -510,7 +508,7 @@
     $('#curtainBtn').addEventListener('click', openCurtain);
     curtain.addEventListener('keydown', e => { if (e.key === 'Escape') openCurtain(); if (e.key === 'Tab') { e.preventDefault(); $('#curtainBtn').focus(); } });
     const replay = $('#replayCurtain');
-    if (replay) replay.addEventListener('click', () => { if (lenis) lenis.scrollTo(0, { immediate: true }); else scrollTo(0, 0); showCurtain(); });
+    if (replay) replay.addEventListener('click', () => { scrollTo(0, 0); showCurtain(); });
     let seen = false; try { seen = sessionStorage.getItem('qh-curtain') === '1'; } catch (e) {}
     if (seen || hash.length > 1 || ADMIN) { curtain.classList.add('open', 'gone'); afterCurtain(); } else showCurtain();
   } else {
@@ -553,7 +551,7 @@
       const el = kind === 'img' ? (s.el.closest('.arch, .g-item, .room-media, .hcard-media, .door-frame, .story-media') || s.el) : s.el;
       el.classList.add('qh-focus'); clearTimeout(flashT); flashT = setTimeout(() => el.classList.remove('qh-focus'), 2200);
       const y = el.getBoundingClientRect().top + scrollY - 120;
-      if (lenis) lenis.scrollTo(Math.max(0, y), { immediate: true }); else scrollTo(0, Math.max(0, y));
+      scrollTo(0, Math.max(0, y));
     }
     addEventListener('message', ev => {
       const d = ev.data; if (ev.origin !== location.origin || !d || !d.qh) return;
@@ -576,113 +574,12 @@
 
   if (!hasGsap || reduce) { addEventListener('load', applyHash); return; }
   gsap.registerPlugin(ScrollTrigger);
-  const mm = gsap.matchMedia();
-  const has = sel => !!$(sel);
 
-  /* ===================== TRANG CHỦ ===================== */
-  if (page === 'home') {
-    const tl = gsap.timeline({ paused: true, defaults: { ease: 'power4.out' } });
-    tl.from('.hero h1 .line > span', { yPercent: 110, duration: 1.3, stagger: .12 })
-      .fromTo('.hero-arch', { clipPath: 'inset(100% 0% 0% 0% round 999px 999px 18px 18px)' }, { clipPath: 'inset(0% 0% 0% 0% round 999px 999px 18px 18px)', duration: 1.5, ease: 'power3.inOut' }, 0)
-      .from('.hero [data-load]:not(.hero-arch)', { y: 24, opacity: 0, duration: 1, stagger: .08 }, .45);
-    heroPlay = () => tl.restart(); if (curtainDone) tl.play();
-
-    const door = $('.door');
-    if (door) gsap.from(door, { opacity: .7, duration: .55, ease: 'power2.out',
-      scrollTrigger: { trigger: door, start: 'top 90%', once: true } });
-  }
-
-  /* ===================== TRANG CÂU CHUYỆN ===================== */
-  if (page === 'story') {
-    gsap.timeline({ defaults: { ease: 'power4.out' } })
-      .from('.s-hero h1 .line > span', { yPercent: 110, duration: 1.3, stagger: .1 })
-      .fromTo('.s-hero-arch', { clipPath: 'inset(100% 0% 0% 0% round 999px 999px 18px 18px)' }, { clipPath: 'inset(0% 0% 0% 0% round 999px 999px 18px 18px)', duration: 1.5, ease: 'power3.inOut' }, 0)
-      .from('.s-hero [data-load]', { y: 24, opacity: 0, duration: 1, stagger: .08 }, .4);
-
-    /* Logo hiện ngay, phần chữ chuyển nhẹ khi vào khung nhìn. */
-    if (has('.s-logo')) {
-      gsap.from('.s-logo-text', { opacity: .75, duration: .55, ease: 'power2.out',
-        scrollTrigger: { trigger: '.s-logo-text', start: 'top 90%', once: true } });
-    }
-
-    /* tuyên ngôn: chữ sáng dần theo cuộn */
-    const mf = $('.s-manifesto-text');
-    if (mf) {
-      const words = [];
-      mf.childNodes.forEach(n => {
-        const wrap = (txt, tag) => txt.split(/(\s+)/).forEach(w => { if (!w) return; words.push(w.trim() ? '<span class="mw">' + (tag ? '<' + tag + '>' + w + '</' + tag + '>' : w) + '</span>' : ' '); });
-        if (n.nodeType === 3) wrap(n.textContent); else wrap(n.textContent, n.tagName.toLowerCase());
-      });
-      mf.innerHTML = words.join('');
-      gsap.fromTo($$('.mw', mf), { opacity: .2 }, { opacity: 1, stagger: .05, ease: 'none', scrollTrigger: { trigger: mf, start: 'top 80%', end: 'bottom 45%', scrub: true } });
-    }
-
-    /* 5 ngôi nhà xếp chồng: thẻ trước thu nhỏ khi thẻ sau phủ lên */
-    if (has('.hcard')) mm.add('(min-width: 821px)', () => {
-      const cards = $$('.hcard');
-      cards.forEach((c, i) => {
-        if (i === cards.length - 1) return;
-        gsap.to(c, { scale: .94, ease: 'none', scrollTrigger: { trigger: cards[i + 1], start: 'top bottom', end: () => 'top ' + (96 + (i + 1) * 16) + 'px', scrub: true } });
-      });
-    });
-
-    /* một ngày ở Qhome: đường thời gian chạy theo cuộn */
-    if (has('.day-line')) {
-      mm.add('(min-width: 761px)', () => { gsap.fromTo('.day-line i', { scaleX: 0 }, { scaleX: 1, ease: 'none', scrollTrigger: { trigger: '.day-track', start: 'top 80%', end: 'bottom 60%', scrub: true } }); });
-      mm.add('(max-width: 760px)', () => { gsap.fromTo('.day-line i', { scaleY: 0 }, { scaleY: 1, ease: 'none', scrollTrigger: { trigger: '.day-track', start: 'top 75%', end: 'bottom 55%', scrub: true } }); });
-      gsap.from('.day-stop', { opacity: 0, y: 20, stagger: .12, duration: .8, ease: 'power3.out', scrollTrigger: { trigger: '.day-track', start: 'top 80%' } });
-    }
-  }
-
-  /* ===================== TRANG CHI NHÁNH ===================== */
-  if (page === 'branch') {
-    const tlb = gsap.timeline({ defaults: { ease: 'power4.out' } });
-    tlb.from('main h1 .line > span', { yPercent: 110, duration: 1.3 })
-       .from('main [data-load]', { y: 22, opacity: 0, duration: .9, stagger: .07 }, .25);
-    if (has('.bp-hero-arch')) {
-      tlb.fromTo('.bp-hero-arch', { clipPath: 'inset(100% 0% 0% 0% round 999px 999px 18px 18px)' }, { clipPath: 'inset(0% 0% 0% 0% round 999px 999px 18px 18px)', duration: 1.5, ease: 'power3.inOut' }, 0);
-      gsap.from('.bp-stat', { y: 20, opacity: 0, duration: .8, stagger: .08, ease: 'power3.out', delay: .6 });
-    }
-    if (has('.soon-visual .arch')) tlb.fromTo('.soon-visual .arch', { clipPath: 'inset(100% 0% 0% 0% round 999px 999px 18px 18px)' }, { clipPath: 'inset(0% 0% 0% 0% round 999px 999px 18px 18px)', duration: 1.5, ease: 'power3.inOut' }, 0)
-                                    .from('.soon-stamp', { scale: .4, opacity: 0, duration: .9, ease: 'back.out(1.6)' }, .9);
-  }
-
-  /* ===================== TRANG HỎI ĐÁP ===================== */
-  if (page === 'faq') {
-    gsap.timeline({ defaults: { ease: 'power4.out' } })
-      .from('.fq-hero h1 .line > span', { yPercent: 110, duration: 1.3, stagger: .08 })
-      .from('.fq-hero [data-load]', { y: 22, opacity: 0, duration: .9, stagger: .07 }, .25);
-    $$('.fq-cat').forEach(c => gsap.from($$('.fq-cat-h, .fq-timeline li, .fq-item', c), { y: 24, opacity: 0, duration: .8, stagger: .05, ease: 'power3.out', scrollTrigger: { trigger: c, start: 'top 85%' } }));
-  }
-
-  /* ===================== TRANG PHÒNG ===================== */
-  if (page === 'rooms') {
-    gsap.timeline({ defaults: { ease: 'power4.out' } })
-      .from('.rp-hero h1 .line > span', { yPercent: 110, duration: 1.3, stagger: .08 })
-      .from('.rp-hero [data-load]', { y: 22, opacity: 0, duration: .9, stagger: .07 }, .25)
-      .from('.rc-slide', { y: 60, opacity: 0, duration: 1.2, stagger: .08, ease: 'power3.out', clearProps: 'transform,opacity' }, .35)
-      .from('.rc-ctrl', { y: 16, opacity: 0, duration: .8 }, .8);
-  }
-
-  /* ===================== DÙNG CHUNG ===================== */
-  $$('[data-split]').forEach(h => {
-    const breaks = /([^\S\u00a0]+)/;
-    const words = []; h.childNodes.forEach(n => {
-      if (n.nodeType === 3) n.textContent.split(breaks).forEach(w => w && words.push(w.trim() ? '<span class="w"><span>' + w + '</span></span>' : ' '));
-      else { const tag = n.tagName.toLowerCase(); n.textContent.split(breaks).forEach(w => w && words.push(w.trim() ? '<span class="w"><span><' + tag + '>' + w + '</' + tag + '></span></span>' : ' ')); }
-    });
-    h.innerHTML = words.join('');
-    $$('.w', h).forEach(w => { w.style.display = 'inline-block'; w.style.overflow = 'hidden'; w.style.verticalAlign = 'top'; w.style.paddingBottom = '.1em'; w.style.marginBottom = '-.1em'; w.firstChild.style.display = 'inline-block'; });
-    gsap.from($$('.w > span', h), { yPercent: 105, duration: 1.1, stagger: .045, ease: 'power4.out', scrollTrigger: { trigger: h, start: 'top 85%' } });
-  });
-  $$('[data-reveal]').forEach(el => gsap.from(el, { y: 36, opacity: 0, duration: 1.1, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 90%' } }));
-  $$('[data-speed]').forEach(el => gsap.to(el, { yPercent: +el.dataset.speed, ease: 'none', scrollTrigger: { trigger: el.closest('section'), start: 'top bottom', end: 'bottom top', scrub: true } }));
-
-  if (finePointer) $$('.magnetic').forEach(b => {
-    const mx = gsap.quickTo(b, 'x', { duration: .5, ease: 'power3' }), my = gsap.quickTo(b, 'y', { duration: .5, ease: 'power3' });
-    b.addEventListener('mousemove', e => { const r = b.getBoundingClientRect(); mx((e.clientX - r.left - r.width / 2) * .25); my((e.clientY - r.top - r.height / 2) * .35); });
-    b.addEventListener('mouseleave', () => { mx(0); my(0); });
-  });
+  /* ===================== HIỆU ỨNG: chỉ hiện nhẹ một lần, không ghim, không kéo theo cuộn ===================== */
+  const intro = () => gsap.from('main [data-load], main h1 .line > span', { y: 14, opacity: 0, duration: .55, stagger: .04, ease: 'power2.out', clearProps: 'transform,opacity' });
+  if (page === 'home') { heroPlay = intro; if (curtainDone) intro(); } else intro();
+  ScrollTrigger.batch('[data-reveal]', { start: 'top 94%', once: true,
+    onEnter: els => gsap.fromTo(els, { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: .5, stagger: .04, ease: 'power2.out', overwrite: true, clearProps: 'transform,opacity' }) });
 
   addEventListener('load', () => { ScrollTrigger.refresh(); applyHash(); });
 })();

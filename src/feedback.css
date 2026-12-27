@@ -1,0 +1,122 @@
+
+/* ===================== ĐỢT FEEDBACK 23/11: ảnh mới, hero ảnh nền, logo giữa, bảng giá đồng bộ ===================== */
+.ph[data-v="p-hero"]{--img:url("img/hero.webp")}
+.ph[data-v="p-door"]{--img:url("img/door-q.webp")}
+.ph[data-v="p-facade"]{--img:url("img/k8.webp")}
+.ph[data-v="p-k1"]{--img:url("img/k1.webp")}
+.ph[data-v="p-storyq"]{--img:url("img/story-q.webp")}
+.ph[data-v="p-std"]{--img:url("img/phong/tqd-301.webp")}
+.ph[data-v="p-dlx"]{--img:url("img/phong/bc-201.webp")}
+.ph[data-v="p-prm"]{--img:url("img/phong/bc-304.webp")}
+.ph[data-v="p-ste"]{--img:url("img/phong/svh-402.webp")}
+.ph[data-v="p-k2"]{--img:url("img/k2.webp")}
+.ph[data-v="p-k3"]{--img:url("img/k3.webp")}
+.ph[data-v="p-k4"]{--img:url("img/k4.webp")}
+.ph[data-v="p-k5"]{--img:url("img/k5.webp")}
+.ph[data-v="p-k6"]{--img:url("img/k6.webp")}
+.ph[data-v="p-k7"]{--img:url("img/k7.webp")}
+@media (max-width:700px){.ph[data-v="p-hero"]{--img:url("img/hero-m.webp")}}
+.ph::after{display:none}
+html.lb-lock,html.lb-lock body,html.menu-open,html.menu-open body{overflow:hidden}
+
+/* đầu trang: logo nằm giữa, menu bên trái, nút bên phải */
+.nav{display:grid;grid-template-columns:1fr auto 1fr;height:84px}
+.nav-links{grid-column:1;grid-row:1;justify-self:start}
+.nav > .brand{grid-column:2;grid-row:1;justify-self:center}
+.nav-end{grid-column:3;grid-row:1;justify-self:end;display:flex;align-items:center;gap:12px}
+.nav-end .btn{min-height:44px;padding:0 22px}
+.brand-logo{display:block;width:33px;height:64px;color:var(--wood);transition:color .4s var(--ease)}
+.menu-open .brand-logo{color:var(--cream-on-dark)}
+.dd{right:auto;left:-120px}
+@media (max-width:899px){.nav{height:76px}.nav-end .btn{display:none}.brand-logo{width:29px;height:56px}}
+
+/* chân trang: logo đầy đủ ở giữa */
+.foot-logo{display:block;width:max-content;margin:0 auto clamp(28px,4vw,44px);padding-top:clamp(36px,5vw,60px);color:var(--cream-on-dark)}
+.foot-logo svg{display:block;width:150px;height:145px}
+.foot{grid-template-columns:1fr 1.4fr 1fr}
+.foot > div:last-child{justify-self:end}
+@media (max-width:760px){.foot{grid-template-columns:1fr}.foot > div:last-child{justify-self:start}}
+
+/* màn chào */
+.c-logo{width:clamp(168px,24vw,210px);height:clamp(168px,24vw,210px);color:#F2E3CF;animation:none}
+.c-logo svg{width:66%;height:66%}
+
+/* hero 16:9: ảnh nền mờ phía sau chữ */
+.hero{position:relative;display:grid;place-items:center;overflow:hidden;background:var(--espresso);color:var(--cream-on-dark);aspect-ratio:16/9;width:100%;max-height:calc(100svh - 84px);min-height:560px;padding-block:48px}
+.hero-bg{position:absolute;inset:0}
+.hero-bg .ph{position:absolute;inset:-14px;filter:blur(3px)}
+.hero-bg::after{content:"";position:absolute;inset:0;background:radial-gradient(75% 80% at 50% 50%,rgba(20,13,9,.66),rgba(20,13,9,.46))}
+.hero .hero-copy{position:relative;align-items:center;text-align:center;gap:22px}
+.hero .eyebrow{color:#E9D5BA}
+.hero h1{font-size:clamp(58px,min(8.4vw,17svh),128px);line-height:1.04}
+.hero h1 .ital{color:#F4C996;padding-left:0}
+.hero .lede{color:#F0E2CE;max-width:46ch;text-wrap:balance}
+.hero-actions{justify-content:center}
+.hero .btn-solid{background:var(--cream-on-dark);color:var(--espresso)}
+.hero .btn-solid:hover{background:#fff}
+.hero .btn-line{border-color:rgba(242,227,207,.55);color:var(--cream-on-dark)}
+.hero .btn-line:hover{background:rgba(242,227,207,.16);border-color:var(--cream-on-dark)}
+.hero-meta{justify-content:center;color:#E9D5BA}
+@media (max-width:700px){.hero{aspect-ratio:auto;min-height:min(640px,calc(100svh - 76px));max-height:none}.hero h1{font-size:17vw}}
+
+/* các khối trang chủ gần nhau hơn, liền mạch hơn */
+.section{padding-block:clamp(64px,8vw,116px)}
+.story-media .ph{inset:0}
+.story-media .stamp svg.x{display:none}
+.amen{border-top:0}
+.amen-row h3,.amen-row:hover h3{transform:none}
+.door{padding-block:clamp(90px,12vw,170px)}
+.door-frame::after{background:rgba(20,13,9,.62)}
+.s-day{background:var(--sand)}
+.day-stop time{font-size:clamp(28px,2.9vw,42px);white-space:nowrap}
+
+/* câu chuyện: thẻ 5 nhà cuộn bình thường, không ghim chồng */
+.hcard{position:relative;top:auto;box-shadow:none}
+.s-mark svg{width:auto;height:min(58svh,520px);max-width:100%;margin-inline:auto;color:#F2E3CF}
+.s-mark{max-width:none}
+@media (max-width:900px){.s-mark svg{height:300px}}
+.stamp .mid svg{color:#F2E3CF}
+
+/* bảng giá: một bộ màu chung cho mọi chi nhánh, chú thích không sát mép */
+.price-scroll{border-color:color-mix(in srgb,var(--wood) 20%,transparent);background:var(--paper)}
+.ptable thead th{background:var(--wood);color:var(--cream-on-dark);line-height:1.5}
+.ptable thead th small{margin-top:2px;opacity:.85}
+.ptable tbody th{color:var(--wood);line-height:1.4}
+.ptable tbody tr:nth-child(odd){background:color-mix(in srgb,var(--wood) 5%,var(--paper))}
+.ptable tbody tr+tr > *{border-top:1px solid color-mix(in srgb,var(--wood) 12%,transparent)}
+.ptable caption{padding:12px 18px 14px;line-height:1.5;border-top:1px solid color-mix(in srgb,var(--wood) 12%,transparent)}
+.pnotes li{background:color-mix(in srgb,var(--wood) 9%,var(--paper));line-height:1.45}
+
+/* chữ có dấu không bị cắt */
+.hcard h3,.other h3,.rc-name,.s-pillar h3,.day-stop time,.rtile b,.bp-stat b{line-height:1.2}
+.cw-t small{line-height:1.5}
+.bp-time b{font-size:24px;line-height:1.25}
+
+/* ảnh phòng: khung đứng theo tỉ lệ ảnh thật */
+.rtile .ph{aspect-ratio:4/3}
+.rc-name{position:static!important;width:auto;height:auto;margin:2px 0 4px;overflow:visible;clip:auto;white-space:normal}
+
+/* quy định quan trọng */
+.fq-a b.key{font-weight:400;color:#93351F;background:linear-gradient(transparent 58%,color-mix(in srgb,var(--amber) 34%,transparent) 58%)}
+
+.eyebrow + h2.display{margin-top:12px}
+.copy-btn.is-main{background:var(--cream-on-dark);color:var(--espresso);border-color:var(--cream-on-dark)}
+.copy-btn.is-main:hover{background:#fff}
+.rtile{padding:0}
+.br-feat{width:100%}
+@media (max-width:900px){
+  .br-tab[aria-selected="true"] b,.br-tab[aria-selected="true"] .n,.br-tab[aria-selected="true"] small{color:var(--bron)}
+}
+@media (max-width:760px){.g2{grid-column:1/3}}
+.bp-hero h1{font-size:clamp(48px,min(6.6vw,13svh),100px)}
+.s-hero h1{font-size:clamp(42px,min(6vw,12svh),92px)}
+.rp-hero h1{font-size:clamp(42px,min(5.4vw,10svh),84px)}
+.fq-hero h1{font-size:clamp(42px,min(5.8vw,11svh),88px)}
+.rp-hero h1 .ital,.fq-hero h1 .ital{padding-left:0}
+#brRooms{display:flex;flex-direction:column;gap:28px}
+.bp .rgrid{grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
+@media (max-width:480px){.bp .rgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
+@media (max-width:640px){.s-hero h1,.fq-hero h1,.rp-hero h1{font-size:11vw}}
+.lb{background:rgba(17,11,8,.97)}
+.lb.has-booking .lb-stage .ph[data-v^="rp-"]{height:min(calc(100svh - 270px),calc(92vw / var(--ar,.75)))}
+.lb-cap{line-height:1.4}

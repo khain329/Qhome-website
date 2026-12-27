@@ -99,14 +99,9 @@ def header(page, bi=None):
     dd_items = ''.join(f'<li><a class="dd-item" href="{L["cn"](i)}"{ac(i)}><span class="n">{b["n"]}</span><span><b>{dot(b)}{esc(b["name"])}</b><small>{esc(b["dist"])}</small></span><svg class="go"><use href="#arrow"/></svg></a></li>' for i, b in enumerate(B))
     return f'''<header class="site" id="top">
   <div class="wrap nav">
-    <a class="brand" href="{L["brand"]}" aria-label="Q Home – trang chủ">
-      <span class="brand-mark"><svg><use href="#qmark"/></svg></span>
-      <span class="brand-name">Q Home<small class="tagline">Một Trải Nghiệm</small></span>
-    </a>
     <nav class="nav-links" aria-label="Điều hướng chính">
       <a href="{L["story"]}"{cur}>Câu chuyện</a>
       <a href="{L["rooms"]}"{rcur}>Phòng</a>
-      <a href="{L["faq"]}"{fcur}>Hỏi đáp</a>
       <div class="has-dd" id="dd">
         <button class="dd-toggle{' is-current' if bi is not None else ''}" id="ddToggle" type="button" aria-expanded="false" aria-controls="ddPanel">Chi nhánh <svg><use href="#chev"/></svg></button>
         <div class="dd" id="ddPanel">
@@ -114,9 +109,13 @@ def header(page, bi=None):
           <div class="dd-preview" id="ddPrev" style="--brc:{B[0]["c"]}"><div class="ph" data-v="{B[0]["v"]}" id="ddPh"></div><span class="dd-cap" id="ddCap">5 chi nhánh</span></div>
         </div>
       </div>
-      <a class="btn btn-solid magnetic" href="{L["contact"]}">Liên hệ</a>
+      <a href="{L["faq"]}"{fcur}>Hỏi đáp</a>
     </nav>
-    <button class="burger" id="burger" aria-label="Mở menu" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span></button>
+    <a class="brand" href="{L["brand"]}" aria-label="Q Home, trang chủ"><svg class="brand-logo"><use href="#qstack"/></svg></a>
+    <div class="nav-end">
+      <a class="btn btn-solid" href="{L["contact"]}">Liên hệ</a>
+      <button class="burger" id="burger" aria-label="Mở menu" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span></button>
+    </div>
   </div>
 </header>
 '''
@@ -147,12 +146,14 @@ def footer(page):
     extra = '<button class="replay" id="replayCurtain" type="button">Xem lại màn kéo rèm</button>' if page == 'home' else f'<a class="replay" href="{HOME_URL}">Về trang chủ</a>'
     return f'''<footer class="on-dark">
   <div class="wrap">
+    <a class="foot-logo" href="{L["brand"]}" aria-label="Q Home, Một Trải Nghiệm"><svg><use href="#qlogo"/></svg></a>
     <div class="foot">
       <div>
-        <a class="brand" href="{L["brand"]}"><span class="brand-mark"><svg><use href="#qmark"/></svg></span><span class="brand-name">Q Home<small class="tagline">Một Trải Nghiệm</small></span></a>
-        <p style="margin-top:18px;max-width:36ch">Staycation ấm cúng với 5 chi nhánh. <span class="foot-hours">Mở cửa 24/7</span></p>
+        <h4>Q Home</h4>
+        <p style="max-width:30ch">Staycation ấm cúng với 5 chi nhánh <span class="foot-hours">Mở cửa 24/7</span></p>
         <p style="margin-top:14px"><a href="{L["story"]}">Câu chuyện Q Home</a></p>
-        <p style="margin-top:6px"><a href="{L["faq"]}">Hỏi đáp &amp; nội quy lưu trú</a></p>
+        <p><a href="{L["rooms"]}">Các phòng</a></p>
+        <p><a href="{L["faq"]}">Hỏi đáp &amp; Nội quy lưu trú</a></p>
       </div>
       <div>
         <h4>Chi nhánh</h4>
@@ -181,7 +182,6 @@ def lightbox():
 
 SCRIPTS = '''<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
 <script src="assets/main.js"></script>
 '''
 
@@ -189,12 +189,12 @@ SCRIPTS = '''<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsa
 def money(k): return f'{k*1000:,}'.replace(',', '.')
 
 def tier_cards():
-    pv = {'Standard': ('p-std', 'Standard 201 · Thích Quảng Đức'), 'Deluxe': ('p-dlx', 'Deluxe 204 · Thích Quảng Đức'),
-          'Premium': ('p-prm', 'Premium 301 · Sư Vạn Hạnh'), 'Suite': ('p-ste', 'Suite 302 · Sư Vạn Hạnh')}
+    pv = {'Standard': ('p-std', 'Phòng Standard 301, Thích Quảng Đức'), 'Deluxe': ('p-dlx', 'Phòng Deluxe 201, Bàu Cát'),
+          'Premium': ('p-prm', 'Phòng Premium 304, Bàu Cát'), 'Suite': ('p-ste', 'Phòng Suite 402, Sư Vạn Hạnh')}
     desc = {'Standard': 'Phòng gọn gàng, mức giá dễ chịu nhất. Phòng 20m² ở Thích Quảng Đức có máy chiếu 100 inch.',
             'Deluxe': 'Hạng phòng có ở cả 5 chi nhánh, mỗi phòng một bảng màu riêng. Lựa chọn quen thuộc cho một tối thư giãn.',
             'Premium': 'Rộng hơn, nhiều góc ngồi và chi tiết trang trí hơn. Nhiều phòng có sofa riêng.',
-            'Suite': 'Hạng cao nhất, có bồn tắm nằm. Có ở Sư Vạn Hạnh và Ba Tháng Hai.'}
+            'Suite': 'Hạng cao nhất, cả 4 phòng đều có bồn tắm thư giãn. Có ở Sư Vạn Hạnh và Ba Tháng Hai.'}
     out = []
     for k, t in enumerate(TIERS):
         rs = [(b, r) for b in B for r in b['rooms'] if r['tier'] == t]
@@ -207,7 +207,7 @@ def tier_cards():
             f'<a class="tier-chip" style="--brc:{b["c"]}" href="phong.html#{b["slug"]}:{t.lower()}" aria-label="Xem phòng {t} tại {esc(b["name"])}">{dot(b)}<span>{esc(b["name"])}</span><svg class="tc-arr"><use href="#arrow"/></svg></a>'
             for b in brs)
         v, cap = pv[t]
-        meta = f'<span>{len(rs)}+ phòng</span>' + (f'<span>{size}</span>' if size else '')
+        meta = f'<span>{len(rs)}{"+" if any(x["name"] == "Lê Đại Hành" for x in brs) else ""} phòng</span>' + (f'<span>{size}</span>' if size else '')
         out.append(f'''
           <article class="room">
             <div class="room-media"><div class="ph" data-v="{v}" role="img" aria-label="{cap}"></div><div class="room-info"><span class="room-no">HẠNG 0{k+1}</span><h3>{t}</h3><p>{desc[t]}</p><div class="room-meta">{meta}</div></div></div>
@@ -224,30 +224,23 @@ def home_main():
     m = m.replace('<div class="wrap"><div class="rooms-progress"><i></i></div></div>', '<div class="wrap rooms-ctrl"><div class="rooms-progress"><i></i></div><div class="rooms-arrows"><button class="rooms-arrow" id="roomsPrev" type="button" aria-label="Hạng phòng trước"><svg><use href="#arrow"/></svg></button><button class="rooms-arrow" id="roomsNext" type="button" aria-label="Hạng phòng sau"><svg><use href="#arrow"/></svg></button></div></div>', 1)
     # gallery: ảnh thật
     G = [
-        ('g1', 'p-ste', 'Bồn tắm · Suite 302 Sư Vạn Hạnh', 'su-van-hanh'),
-        ('g2', 'p-32', 'Bồn tắm giữa vườn · Ba Tháng Hai', 'ba-thang-hai'),
-        ('g3', 'p-jungle', 'Bồn tắm đá · Suite 401 Ba Tháng Hai', 'ba-thang-hai'),
-        ('g4', 'p-wave', 'Gương lượn sóng · Premium 402 Ba Tháng Hai', 'ba-thang-hai'),
-        ('g5', 'p-bc2', 'Tường gỗ · Premium 302 Bàu Cát', 'bau-cat'),
-        ('g6', 'p-tqd', 'Góc ghế vàng · Premium 102 Thích Quảng Đức', 'thich-quang-duc'),
-        ('g7', 'p-svhlv', 'Phòng khách · Premium 401 Sư Vạn Hạnh', 'su-van-hanh'),
+        ('g1', 'p-k1', 'Bảng hiệu Welcome Home', ''),
+        ('g2', 'p-k2', 'Bồn tắm giữa vườn, Suite 401 Ba Tháng Hai', 'ba-thang-hai'),
+        ('g3', 'p-k3', 'Đèn đọc sách, Thích Quảng Đức', 'thich-quang-duc'),
+        ('g4', 'p-k4', 'Phòng tắm gạch xanh, Bàu Cát', 'bau-cat'),
+        ('g5', 'p-k5', 'Bàn làm việc, Bàu Cát', 'bau-cat'),
+        ('g6', 'p-k6', 'Ghế vàng cạnh cửa sổ, Thích Quảng Đức', 'thich-quang-duc'),
+        ('g7', 'p-k7', 'Phòng Premium 102, Ba Tháng Hai', 'ba-thang-hai'),
     ]
     branch_slugs = {b['slug'] for b in B}
     slug_by_phone = {b['phone']: b['slug'] for b in B if b['phone']}
     original_phone = {CT.slugify(b['name']): b['phone'] for b in CT.default_branches()}
     for g, v, cap, slug in G:
-        if slug not in branch_slugs:
+        if slug and slug not in branch_slugs:
             slug = slug_by_phone.get(original_phone[slug], '')
         m = re.sub(r'<button class="g-item ' + g + r'"[^>]*>.*?<span class="zoom">',
                    f'<button class="g-item {g}" data-reveal data-v="{v}" data-cap="{cap}" data-branch-slug="{slug}" aria-label="Xem ảnh: {cap}"><div class="ph" data-v="{v}"></div><span class="zoom">', m, count=1, flags=re.S)
-    m = m.replace('Bấm vào ảnh để xem lớn. Trên điện thoại, vuốt sang để xem ảnh tiếp theo.', 'Ảnh thật từ các phòng của Q Home. Bấm vào ảnh để xem lớn, vuốt sang để xem ảnh tiếp theo.')
-    # tiện nghi
-    m = m.replace('<h3>Bồn tắm thư giãn</h3><p>Ngâm mình trong nước ấm, bật một bản nhạc, để cả ngày dài trôi đi.</p>',
-                  '<h3>Bồn tắm thư giãn</h3><p>Các phòng Suite ở Sư Vạn Hạnh và Ba Tháng Hai có bồn tắm nằm. Ngâm mình thật lâu, để cả ngày dài trôi đi.</p>')
-    m = m.replace('<h3>Ngủ ngon</h3><p>Chăn gối mềm, rèm dày, ánh đèn dịu. Mọi thứ để bạn ngủ sâu hơn ở nhà.</p>',
-                  '<h3>Màn hình lớn &amp; Netflix</h3><p>TV 65–75 inch hoặc máy chiếu 100 inch, có sẵn Netflix và YouTube Premium cho một tối xem phim.</p>')
-    m = m.replace('<h3>Góc chụp ảnh</h3><p>Gương lượn sóng, tranh màu cam, đèn giấy. Góc nào cũng lên hình đẹp.</p>',
-                  '<h3>Góc chụp ảnh</h3><p>Gương lượn sóng, tranh nghệ thuật, mỗi phòng một bảng màu riêng. Góc nào cũng lên hình đẹp.</p>')
+    m = m.replace('Bấm vào ảnh để xem lớn. Trên điện thoại, vuốt sang để xem ảnh tiếp theo.', 'Bấm vào ảnh để xem lớn, vuốt sang để xem ảnh tiếp theo')
     # khối phụ thuộc dữ liệu chi nhánh
     m = re.sub(r'<div class="br-list" role="tablist" aria-label="Chọn chi nhánh" data-reveal>.*?</div>\s*<article', lambda mo: '<div class="br-list" role="tablist" aria-label="Chọn chi nhánh" data-reveal>' + CT.br_tabs(B) + '</div>\n        <article', m, count=1, flags=re.S)
     m = re.sub(r'(<ul class="hotlines" data-reveal aria-label="Hotline từng chi nhánh">).*?(</ul>)', lambda mo: mo.group(1) + CT.hotlines(B) + mo.group(2), m, count=1, flags=re.S)
@@ -259,22 +252,33 @@ def home_main():
         ('brAddr', b0['addr']), ('brCapName', b0['name']),
     ):
         m = re.sub(r'(id="' + element_id + r'">)[^<]*', lambda mo: mo[1] + esc(value), m, count=1)
+    m = re.sub(r'(id="brZalo" href=")[^"]*', lambda mo: mo[1] + 'https://zalo.me/' + b0['phone'], m, count=1)
     m = re.sub(r'(id="brMap" href=")[^"]*', lambda mo: mo[1] + esc(b0['map']), m, count=1)
     rooms_html = f'''
           <div class="br-rooms br-feat">
             <ul class="pfeat" id="brFeat" aria-label="Tiện ích"></ul>
           </div>'''
-    m = m.replace('<a class="btn btn-line magnetic" id="brCall" href="tel:', f'<a class="btn btn-line magnetic" id="brPage" href="{B[0]["slug"]}.html">Xem trang chi nhánh</a>\n                <a class="btn btn-line magnetic" id="brCall" href="tel:', 1)
+    m = m.replace('<a class="btn btn-line" id="brCall" href="tel:', f'<a class="btn btn-line" id="brPage" href="{B[0]["slug"]}.html">Xem phòng &amp; giá</a>\n                <a class="btn btn-line" id="brCall" href="tel:', 1)
     anchor = '<ul class="pnotes" id="brNotes">'
     i = m.index(anchor); j = m.index('</div>', m.index('</ul>', i)) + len('</div>')
     m = m[:j] + rooms_html + m[j:]
     # nút dẫn sang trang Phòng từ mục Hạng phòng
-    m = re.sub(r'(<section class="rooms on-dark" id="phong">.*?<div class="wrap rooms-head">.*?)<p data-reveal>(.*?)</p>', lambda mo: mo.group(1) + f'<div class="rooms-head-side" data-reveal><p>{mo.group(2)}</p><a class="btn btn-line magnetic rooms-all" href="phong.html">Xem phòng từng chi nhánh {ARROW}</a></div>', m, count=1, flags=re.S)
+    m = re.sub(r'(<section class="rooms on-dark" id="phong">.*?<div class="wrap rooms-head">.*?)<p data-reveal>(.*?)</p>', lambda mo: mo.group(1) + f'<div class="rooms-head-side" data-reveal><p>{mo.group(2)}</p><a class="btn btn-line rooms-all" href="phong.html">Xem phòng từng chi nhánh {ARROW}</a></div>', m, count=1, flags=re.S)
     # nút dẫn sang trang Câu chuyện
     i = m.index('<div class="facts" data-reveal>'); j = i
     for _ in range(4): j = m.index('</div>', j) + len('</div>')
-    m = m[:j] + f'\n        <a class="btn btn-line magnetic home-story-link" href="cau-chuyen.html" data-reveal>Đọc câu chuyện Q Home {ARROW}</a>' + m[j:]
+    m = m[:j] + f'\n        <a class="btn btn-line home-story-link" href="cau-chuyen.html" data-reveal>Đọc câu chuyện Q Home {ARROW}</a>' + m[j:]
     return m
+
+def trim_dots(html):
+    """Bỏ dấu chấm cuối ở tiêu đề và ở các dòng chỉ có một câu (giữ dấu chấm của đoạn nhiều câu)."""
+    def one(mo):
+        tag, attrs, inner = mo.group(1), mo.group(2), mo.group(3)
+        plain = re.sub(r'<[^>]+>', '', inner).strip()
+        if not plain.endswith('.') or plain.endswith('...'): return mo.group(0)
+        if tag == 'p' and 'display' not in attrs and re.search(r'[.?!]\s', plain): return mo.group(0)
+        return f'<{tag}{attrs}>' + re.sub(r'\.((?:\s|</(?:em|b|span|i)>)*)$', r'\1', inner) + f'</{tag}>'
+    return re.sub(r'<(h1|h2|h3|h4|p|li|small|span)((?:\s[^>]*)?)>((?:(?!<(?:h1|h2|h3|h4|p|li|div|ul|svg)\b).)*?)</\1>', one, html, flags=re.S)
 
 def page_home():
     body = (f'<body data-page="home">\n{P["defs"]}\n\n{P["curtain"]}\n\n{P["badge"]}\n\n{header("home")}\n{mobile_menu("home")}\n'
@@ -320,9 +324,9 @@ def story_main():
       <div class="s-hero-copy">
         <p class="eyebrow" data-load>Câu chuyện · Q Home</p>
         <h1 class="display">
-          <span class="line"><span>Một chiếc nhà</span></span>
-          <span class="line"><span>mà bọn mình</span></span>
-          <span class="line"><span>gọi là <span class="ital">Home.</span></span></span>
+          <span class="line"><span>Một chiếc Home</span></span>
+          <span class="line"><span>mà tụi mình</span></span>
+          <span class="line"><span>gọi là <span class="ital">Nhà</span></span></span>
         </h1>
         <div class="s-intro" data-load>
           <p class="lede">Q Home bắt đầu từ một ý nghĩ rất đơn giản: tạo nên một nơi để bạn có thể thật sự “trở về”.</p>
@@ -336,7 +340,7 @@ def story_main():
           <div><b>24/7</b><span>luôn mở cửa</span></div>
         </div>
       </div>
-      <div class="arch s-hero-arch"><div class="ph" data-v="p-ldh" style="--pos:40% 50%" role="img" aria-label="Phòng nghỉ chi nhánh Lê Đại Hành"></div></div>
+      <div class="arch s-hero-arch"><div class="ph" data-v="p-storyq" style="--pos:58% 60%" role="img" aria-label="Không gian sảnh Q Home với trần đỏ và sofa xanh"></div></div>
     </div>
   </section>
 
@@ -345,20 +349,7 @@ def story_main():
     <div class="s-logo-pin">
       <div class="wrap s-logo-grid">
         <div class="s-mark">
-          <svg viewBox="-90 -30 660 1240" role="img" aria-label="Logo Q Home: chữ Q là một ô cửa vòm, góc dưới là mái nhà có ô cửa sổ, bên dưới là chữ HOME">
-            <defs>
-              <linearGradient id="cuL" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="516" y2="0"><stop offset="0" stop-color="#EBCB9B"/><stop offset=".5" stop-color="#D3AD7F"/><stop offset="1" stop-color="#BE9367"/></linearGradient>
-              <radialGradient id="archGlow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#E59A4B" stop-opacity=".22"/><stop offset="1" stop-color="#E59A4B" stop-opacity="0"/></radialGradient>
-            </defs>
-            <rect class="glow" x="20" y="40" width="476" height="820" rx="238"/>
-            <path class="stroke s-arch" pathLength="1" d="M355.0 975.4C321.4 972.4 291.1 960.8 264.5 940.6C259.9 937.1 225.6 903.7 183.4 861.5C143.1 821.4 109.3 787.6 108.1 786.6L105.9 784.6L53.0 837.5L0.0 890.5L0.0 867.6L0.0 844.7L64.2 780.4L128.5 716.2L223.8 811.3L319.2 906.5L323.2 902.0C333.0 891.1 346.0 867.6 349.5 854.5C350.4 851.2 351.7 846.2 352.4 843.5C356.2 829.4 356.2 828.5 355.8 478.5L355.5 137.5L352.6 126.1C344.1 91.5 328.0 66.8 300.7 46.4C287.7 36.7 274.3 29.9 256.0 24.0C236.6 17.6 229.8 16.6 209.5 16.5C190.3 16.5 180.0 18.3 161.9 24.6C137.4 33.1 120.3 43.6 104.0 59.9C85.5 78.4 74.0 99.3 67.2 126.8L64.5 137.5L64.3 437.0L64.0 736.5L32.7 767.8C15.6 784.9 1.2 799.0 0.8 799.0C0.3 799.0 0.0 655.8 0.0 480.8C0.0 203.0 0.2 161.2 1.5 152.5C6.5 119.4 19.1 90.7 39.6 65.9C45.4 59.0 50.6 54.0 63.6 43.0C80.6 28.7 116.2 12.7 143.5 7.1C180.0 -0.3 220.5 -1.6 256.0 3.6C311.6 11.7 355.3 34.7 383.9 71.0C398.2 89.1 404.1 100.5 412.6 126.9C420.1 150.3 419.5 119.1 419.5 485.5L419.5 813.5L416.8 826.1C408.3 865.2 390.8 895.7 362.7 920.1L355.9 926.0L358.7 927.1C364.2 929.2 380.1 932.9 388.7 934.1C406.9 936.5 431.6 933.5 451.0 926.5C469.7 919.7 490.3 908.0 502.4 897.2L506.2 893.8L511.1 898.6C513.8 901.3 516.0 903.9 516.0 904.5C516.0 906.6 488.2 930.0 476.0 938.1C452.7 953.6 441.4 959.4 420.5 966.5C401.7 973.0 372.3 976.9 355.0 975.4Z"/>
-            <path class="stroke s-roof" pathLength="1" d="M94.7 863.1C88.8 857.1 84.0 851.8 84.0 851.3C84.0 850.9 89.0 845.6 95.0 839.5L106.0 828.5L117.0 839.5C123.0 845.5 128.0 850.8 128.0 851.2C128.0 852.1 106.8 874.0 106.0 874.0C105.6 874.0 100.5 869.1 94.7 863.1Z"/>
-            <path class="s-fill" d="M355.0 975.4C321.4 972.4 291.1 960.8 264.5 940.6C259.9 937.1 225.6 903.7 183.4 861.5C143.1 821.4 109.3 787.6 108.1 786.6L105.9 784.6L53.0 837.5L0.0 890.5L0.0 867.6L0.0 844.7L64.2 780.4L128.5 716.2L223.8 811.3L319.2 906.5L323.2 902.0C333.0 891.1 346.0 867.6 349.5 854.5C350.4 851.2 351.7 846.2 352.4 843.5C356.2 829.4 356.2 828.5 355.8 478.5L355.5 137.5L352.6 126.1C344.1 91.5 328.0 66.8 300.7 46.4C287.7 36.7 274.3 29.9 256.0 24.0C236.6 17.6 229.8 16.6 209.5 16.5C190.3 16.5 180.0 18.3 161.9 24.6C137.4 33.1 120.3 43.6 104.0 59.9C85.5 78.4 74.0 99.3 67.2 126.8L64.5 137.5L64.3 437.0L64.0 736.5L32.7 767.8C15.6 784.9 1.2 799.0 0.8 799.0C0.3 799.0 0.0 655.8 0.0 480.8C0.0 203.0 0.2 161.2 1.5 152.5C6.5 119.4 19.1 90.7 39.6 65.9C45.4 59.0 50.6 54.0 63.6 43.0C80.6 28.7 116.2 12.7 143.5 7.1C180.0 -0.3 220.5 -1.6 256.0 3.6C311.6 11.7 355.3 34.7 383.9 71.0C398.2 89.1 404.1 100.5 412.6 126.9C420.1 150.3 419.5 119.1 419.5 485.5L419.5 813.5L416.8 826.1C408.3 865.2 390.8 895.7 362.7 920.1L355.9 926.0L358.7 927.1C364.2 929.2 380.1 932.9 388.7 934.1C406.9 936.5 431.6 933.5 451.0 926.5C469.7 919.7 490.3 908.0 502.4 897.2L506.2 893.8L511.1 898.6C513.8 901.3 516.0 903.9 516.0 904.5C516.0 906.6 488.2 930.0 476.0 938.1C452.7 953.6 441.4 959.4 420.5 966.5C401.7 973.0 372.3 976.9 355.0 975.4ZM94.7 863.1C88.8 857.1 84.0 851.8 84.0 851.3C84.0 850.9 89.0 845.6 95.0 839.5L106.0 828.5L117.0 839.5C123.0 845.5 128.0 850.8 128.0 851.2C128.0 852.1 106.8 874.0 106.0 874.0C105.6 874.0 100.5 869.1 94.7 863.1Z"/>
-            <path class="s-word" d="M65.0 1112.9L65.0 1042.0L68.4 1042.0C72.9 1042.0 78.2 1045.8 79.7 1050.0C80.4 1052.2 80.9 1060.2 80.9 1071.2L81.0 1088.9L84.8 1088.3C94.3 1086.9 95.5 1086.4 97.8 1083.0C99.9 1079.9 100.0 1078.7 99.9 1065.6C99.9 1057.8 100.3 1050.3 100.9 1048.8C102.2 1045.3 107.5 1042.0 111.8 1042.0L115.0 1042.0L115.0 1112.8L115.0 1183.5L107.5 1183.5C103.2 1183.5 100.0 1183.1 100.0 1182.5C100.0 1182.0 100.0 1161.2 100.0 1136.3C100.0 1111.4 99.7 1090.9 99.2 1090.7C98.8 1090.4 95.4 1090.8 91.6 1091.5C80.3 1093.6 81.0 1090.2 81.0 1140.5L81.0 1183.5L73.0 1183.6L65.0 1183.7L65.0 1112.9ZM202.4 1183.1C202.2 1182.9 202.0 1151.0 202.0 1112.3L202.0 1042.0L205.0 1042.0C206.7 1042.0 209.4 1042.7 211.1 1043.5C213.7 1044.9 214.5 1044.9 218.6 1043.5C225.6 1041.1 231.8 1041.6 238.5 1044.9L244.2 1047.8L249.2 1045.2C255.1 1042.1 264.0 1041.2 269.6 1043.0C276.6 1045.3 279.9 1048.2 283.0 1054.5L286.0 1060.5L286.1 1121.5L286.1 1182.5L278.6 1182.8L271.0 1183.1L271.0 1117.2L271.0 1051.3L268.4 1048.6C264.1 1044.3 255.5 1045.5 253.1 1050.7C252.3 1052.4 252.0 1072.6 252.0 1118.0L252.0 1182.8L244.5 1183.2C238.4 1183.4 237.0 1183.2 237.0 1182.0C237.0 1181.2 236.9 1151.4 236.7 1115.8L236.5 1051.2L234.1 1048.6C231.0 1045.3 224.5 1045.0 220.9 1047.9L218.5 1049.8L218.0 1116.5L217.5 1183.2L210.2 1183.3C206.1 1183.4 202.6 1183.3 202.4 1183.1ZM147.5 1181.1C143.3 1179.2 139.2 1175.0 136.2 1169.6C134.7 1166.8 134.5 1161.4 134.2 1115.0C133.9 1059.3 134.0 1058.1 139.2 1050.9C145.6 1042.0 160.4 1039.2 171.1 1044.8C175.7 1047.2 177.0 1048.5 179.7 1053.9L183.0 1060.2L183.0 1111.8C182.9 1152.6 182.6 1164.3 181.6 1167.3C177.8 1177.9 170.3 1183.0 158.6 1183.0C153.9 1183.0 150.1 1182.3 147.5 1181.1ZM318.1 1180.4C312.3 1177.5 309.3 1173.6 306.6 1165.4C305.1 1160.7 304.9 1155.1 305.2 1110.4C305.5 1060.7 305.5 1060.5 307.8 1055.8C312.4 1046.6 318.0 1042.9 328.7 1042.2C335.1 1041.8 336.6 1042.1 341.4 1044.4C345.2 1046.3 347.7 1048.4 349.8 1051.5C354.5 1058.6 355.2 1064.5 354.8 1093.0C354.5 1117.1 354.4 1118.8 352.2 1123.5C351.0 1126.2 349.2 1129.3 348.2 1130.3C345.7 1133.1 340.1 1135.7 334.7 1136.5C330.5 1137.2 330.0 1137.0 330.0 1135.3C330.0 1133.9 331.0 1133.1 333.8 1132.4C336.8 1131.7 337.7 1130.8 338.7 1128.0C340.3 1123.4 340.5 1055.7 339.0 1051.3C337.0 1045.7 327.9 1044.0 323.5 1048.5L321.0 1050.9L321.0 1112.5L321.0 1174.1L323.5 1176.5C325.3 1178.4 327.0 1179.0 330.3 1179.0C335.8 1179.0 338.6 1176.2 339.6 1170.0C340.9 1161.5 344.6 1157.3 351.2 1156.8C354.5 1156.5 354.5 1156.5 354.3 1160.5C354.0 1165.1 352.6 1168.9 349.3 1174.2C344.0 1182.8 329.0 1185.8 318.1 1180.4ZM165.5 1176.5L168.0 1174.1L168.0 1113.5C168.0 1069.3 167.7 1052.3 166.8 1050.7C165.0 1047.3 162.8 1046.1 158.4 1046.0C155.3 1046.0 153.8 1046.6 151.9 1048.6L149.5 1051.2L149.2 1109.8C149.0 1142.1 149.2 1169.9 149.5 1171.6C150.4 1176.6 153.4 1179.0 158.6 1179.0C162.0 1179.0 163.7 1178.4 165.5 1176.5Z"/>
-            <g class="pin pin1"><circle cx="-48" cy="360" r="26"/><text x="-48" y="360">1</text></g>
-            <g class="pin pin2"><circle cx="-48" cy="830" r="26"/><text x="-48" y="830">2</text></g>
-            <g class="pin pin3"><circle cx="0" cy="1112" r="26"/><text x="0" y="1112">3</text></g>
-          </svg>
+          <svg role="img" aria-label="Logo Q Home: chữ Q là một ô cửa vòm, góc dưới là mái nhà có ô cửa sổ, bên dưới là chữ HOME"><use href="#qstack"/></svg>
         </div>
         <div class="s-logo-text">
           <p class="eyebrow">Ý nghĩa logo</p>
@@ -366,7 +357,7 @@ def story_main():
           <ol class="s-notes">
             <li class="s-note"><span class="n">1</span><div><h3>Ô cửa vòm</h3><p>Chữ Q được vẽ thành một ô cửa vòm. Bước qua cánh cửa ấy là bước vào nhà, để lại phía sau tiếng còi xe và lịch hẹn.</p></div></li>
             <li class="s-note"><span class="n">2</span><div><h3>Mái nhà nhỏ</h3><p>Góc dưới của chữ Q gập lại thành một mái nhà có ô cửa sổ nhỏ. Một lời nhắc rằng ở đây bạn đang về, chứ không phải đi xa.</p></div></li>
-            <li class="s-note"><span class="n">3</span><div><h3>HOME</h3><p>Bên dưới là chữ HOME. Mỗi chi nhánh là một ngôi nhà, và bọn mình gọi tất cả là Home.</p></div></li>
+            <li class="s-note"><span class="n">3</span><div><h3>HOME</h3><p>Bên dưới là chữ HOME. Mỗi chi nhánh là một ngôi nhà, và tụi mình gọi tất cả là Home.</p></div></li>
           </ol>
         </div>
       </div>
@@ -378,7 +369,7 @@ def story_main():
     <div class="wrap s-video-grid">
       <div class="s-video-copy">
         <p class="eyebrow" data-reveal>Hậu trường</p>
-        <h2 class="display" id="videoT" data-split>Mọi trải nghiệm tốt <em>bắt&nbsp;đầu từ một chi tiết nhỏ.</em></h2>
+        <h2 class="display" id="videoT">Mọi trải nghiệm tốt <em>bắt&nbsp;đầu từ một chi tiết nhỏ.</em></h2>
         <p class="lede" data-reveal>Từ những buổi đi tìm chiếc giường chuẩn 5 sao, bảng ý tưởng dán kín tường, đến lúc tự tay khiêng từng tấm nệm vào phòng. Vì với Q Home, chiếc giường là nơi nâng niu cảm xúc của bạn sau một ngày dài.</p>
       </div>
       <div class="s-video-frame" data-reveal>
@@ -392,7 +383,7 @@ def story_main():
   <!-- MANIFESTO -->
   <section class="s-manifesto">
     <div class="wrap">
-      <p class="eyebrow" data-reveal>Điều bọn mình tin</p>
+      <p class="eyebrow" data-reveal>Điều tụi mình tin</p>
       <p class="s-manifesto-text">Nghỉ ngơi không cần đi xa. Chỉ cần một căn phòng ấm, một ánh đèn vàng, một bồn nước nóng và đủ yên để nghe thấy chính mình. Ở Q Home, bạn được phép <em>dừng lại tất cả, và bắt đầu chữa lành.</em></p>
       <div class="s-pillars">
         <div class="s-pillar" data-reveal><h3>Dừng lại</h3><p>Tắt bớt thông báo, đặt điện thoại xuống. Ở đây không có gì phải vội.</p></div>
@@ -408,9 +399,9 @@ def story_main():
       <div class="s-homes-head">
         <div>
           <p class="eyebrow" data-reveal>Năm ngôi nhà</p>
-          <h2 class="display" id="homesT" data-split>Mỗi nhà <em>một tính cách.</em></h2>
+          <h2 class="display" id="homesT">Mỗi nhà <em>một tính cách.</em></h2>
         </div>
-        <p class="lede" data-reveal>Cùng một cảm giác về nhà, nhưng mỗi chi nhánh có màu sắc và câu chuyện riêng. Cuộn xuống để gặp từng nhà.</p>
+        <p class="lede" data-reveal>Cùng một cảm giác về nhà, nhưng mỗi chi nhánh có màu sắc và câu chuyện riêng.</p>
       </div>
       <div class="stack">
 {hcards()}
@@ -422,10 +413,10 @@ def story_main():
   <section class="section s-day" aria-labelledby="dayT">
     <div class="wrap">
       <p class="eyebrow" data-reveal>Một ngày ở Q Home</p>
-      <h2 class="display" id="dayT" data-split>Ghé lúc nào <em>cũng được.</em></h2>
+      <h2 class="display" id="dayT">Ghé lúc nào <em>cũng được.</em></h2>
       <div class="day-track">
         <div class="day-line" aria-hidden="true"><i></i></div>
-        <div class="day-stop"><time>Mọi lúc</time><b>Combo 2 giờ, 3 giờ</b><p>Ghé nghỉ ngắn giữa ngày, thêm giờ khi cần.</p></div>
+        <div class="day-stop"><time>11:00–22:00</time><b>Combo 2 giờ, 3 giờ</b><p>Khung giờ linh hoạt mỗi ngày, thêm giờ khi cần</p></div>
         <div class="day-stop"><time datetime="14:00">14:00</time><b>Nhận phòng ngày</b><p>Ở trọn từ đầu giờ chiều đến 11:00 hôm sau.</p></div>
         <div class="day-stop"><time datetime="22:00">22:00</time><b>Nhận phòng qua đêm</b><p>Tắm nước ấm, ngủ một giấc thật sâu.</p></div>
         <div class="day-stop"><time datetime="11:00">11:00</time><b>Trả phòng</b><p>Không cần báo thức sớm. Về nhà với một cái đầu nhẹ hơn.</p></div>
@@ -438,11 +429,11 @@ def story_main():
     <div class="contact-glow"></div>
     <div class="wrap s-cta-inner">
       <p class="eyebrow" data-reveal>Hẹn gặp ở nhà</p>
-      <h2 class="display" data-split>Về nhà <em>một chút?</em></h2>
-      <p data-reveal>Chọn một trong năm ngôi nhà, nhắn hoặc gọi chi nhánh đó. Bọn mình giữ phòng cho bạn.</p>
+      <h2 class="display">Về nhà <em>một chút?</em></h2>
+      <p data-reveal>Chọn một trong năm ngôi nhà, nhắn hoặc gọi chi nhánh đó. Tụi mình giữ phòng cho bạn.</p>
       <div class="s-cta-actions" data-reveal>
-        <a class="btn btn-solid magnetic" href="{HOME_URL}#chi-nhanh">Chọn chi nhánh {ARROW}</a>
-        <button class="btn btn-line magnetic" type="button" data-open-cw="call">Gọi đặt phòng</button>
+        <a class="btn btn-solid" href="{HOME_URL}#chi-nhanh">Chọn chi nhánh {ARROW}</a>
+        <button class="btn btn-line" type="button" data-open-cw="call">Gọi đặt phòng</button>
       </div>
     </div>
   </section>
@@ -451,7 +442,7 @@ def story_main():
 def page_story():
     body = (f'<body data-page="story">\n{P["defs"]}\n\n{P["badge"]}\n\n{header("story")}\n{mobile_menu("story")}\n'
             f'{story_main()}\n\n{footer("story")}\n{CT.widget(B)}\n\n{P["toast"]}\n\n{SCRIPTS}</body>\n</html>\n')
-    return head('Câu chuyện Q Home', 'Câu chuyện Q Home – Một Trải Nghiệm: ý nghĩa logo, điều bọn mình tin và năm ngôi nhà.', 'story', -1) + body
+    return head('Câu chuyện Q Home', 'Câu chuyện Q Home – Một Trải Nghiệm: ý nghĩa logo, điều tụi mình tin và năm ngôi nhà.', 'story', -1) + body
 
 # ---------------- branch pages ----------------
 def others(bi):
@@ -462,7 +453,7 @@ def others(bi):
         out.append(f'<a class="other" href="{b["slug"]}.html" style="--hc:{b["c"]};--hink:{b["ink"]}">{soon}<div><span class="n">CHI NHÁNH {b["n"]}</span><h3>{b["name"]}</h3><small>{b["dist"]}</small></div><span class="go">Xem chi nhánh {ARROW}</span></a>')
     return f"""  <section class="section bp-others" aria-labelledby="othT">
     <div class="wrap">
-      <div class="bp-head"><div><p class="eyebrow" data-reveal>Ghé nhà khác</p><h2 class="display" id="othT" data-split>Bốn ngôi nhà <em>còn lại.</em></h2></div></div>
+      <div class="bp-head"><div><p class="eyebrow" data-reveal>Ghé nhà khác</p><h2 class="display" id="othT">Bốn ngôi nhà <em>còn lại.</em></h2></div></div>
       <div class="others" data-reveal>{''.join(out)}</div>
     </div>
   </section>"""
@@ -475,9 +466,9 @@ def contact_bits(b):
           <span>Hotline <span class="phone-num">{b['phoneTxt']}</span> · Mở cửa 24/7</span>
         </div>
         <div class="bp-actions" data-load>
-          <a class="btn btn-solid magnetic" href="{b['map']}" target="_blank" rel="noopener">Chỉ đường {ARROW}</a>
-          <a class="btn btn-line magnetic" href="tel:{b['phone']}">Gọi {b['phoneTxt']}</a>
-          <a class="btn btn-line magnetic" href="https://zalo.me/{b['phone']}" target="_blank" rel="noopener">Nhắn Zalo</a>
+          <a class="btn btn-solid" href="https://zalo.me/{b['phone']}" target="_blank" rel="noopener">Đặt phòng qua Zalo {ARROW}</a>
+          <a class="btn btn-line" href="tel:{b['phone']}">Gọi {b['phoneTxt']}</a>
+          <a class="btn btn-line" href="{b['map']}" target="_blank" rel="noopener">Chỉ đường</a>
         </div>"""
 
 def branch_main(bi):
@@ -504,16 +495,16 @@ def branch_main(bi):
     </div>
     <div class="bp-stats"><div class="wrap">
       <div class="bp-stat"><b>{len(b['rooms'])}</b><span>phòng nghỉ</span></div>
-      <div class="bp-stat"><b>{len(tiers)}</b><span>hạng: {', '.join(tiers)}</span></div>
+      <div class="bp-stat"><b>{len(tiers)} hạng</b><span>{', '.join(tiers)}</span></div>
       {f'<div class="bp-stat"><b>{size}</b><span>diện tích phòng</span></div>' if size else '<div class="bp-stat"><b>24/7</b><span>mở cửa mọi ngày</span></div>'}
-      <div class="bp-stat"><b>{money(low)}đ</b><span>giá từ, combo 2 giờ</span></div>
+      <div class="bp-stat"><b>Từ {money(low)}đ</b><span>combo 2 giờ</span></div>
     </div></div>
   </section>
 
   <section class="section" id="cac-phong" aria-labelledby="roomsT">
     <div class="wrap">
       <div class="bp-head">
-        <div><p class="eyebrow" data-reveal>Các phòng</p><h2 class="display" id="roomsT" data-split>{len(b['rooms'])} phòng, <em>mỗi phòng một vẻ.</em></h2></div>
+        <div><p class="eyebrow" data-reveal>Các phòng</p><h2 class="display" id="roomsT">{len(b['rooms'])} phòng, <em>mỗi phòng một vẻ.</em></h2></div>
         <p class="lede" data-reveal>Bấm vào phòng để xem ảnh chi tiết, dùng mũi tên để xem phòng kế tiếp.</p>
       </div>
       <div class="br-rooms" data-reveal>
@@ -527,20 +518,20 @@ def branch_main(bi):
   <section class="section bp-price" id="bang-gia" aria-labelledby="priceT">
     <div class="wrap">
       <div class="bp-head">
-        <div><p class="eyebrow" data-reveal>Bảng giá</p><h2 class="display" id="priceT" data-split>Giá phòng <em>{b['name']}.</em></h2></div>
-        <p class="lede" data-reveal>Giá có thể thay đổi vào dịp lễ, nhắn chi nhánh để có giá chính xác nhất.</p>
+        <div><p class="eyebrow" data-reveal>Bảng giá</p><h2 class="display" id="priceT">Giá phòng <em>{b['name']}.</em></h2></div>
+        <p class="lede" data-reveal>Giá có thể thay đổi vào dịp lễ, nhắn chi nhánh để có giá chính xác</p>
       </div>
       <div data-reveal>
         <div class="price-scroll">
           <table class="ptable">
             <caption>Bảng giá phòng chi nhánh {b['name']} · đơn vị: đồng</caption>
-            <thead><tr><th scope="col">Hạng phòng</th><th scope="col">Combo 2H</th><th scope="col">Combo 3H</th><th scope="col">Giờ tiếp theo</th><th scope="col">Qua đêm<small>22h–11h</small></th><th scope="col">Phòng ngày<small>14h–11h</small></th></tr></thead>
+            <thead><tr><th scope="col">Hạng phòng</th><th scope="col">Combo 2H<small>11h–22h</small></th><th scope="col">Combo 3H<small>11h–22h</small></th><th scope="col">Giờ tiếp theo</th><th scope="col">Qua đêm<small>22h–11h</small></th><th scope="col">Phòng ngày<small>14h–11h</small></th></tr></thead>
             <tbody>{rows}</tbody>
           </table>
         </div>
         <ul class="pnotes">{notes}</ul>
         <div class="bp-times">
-          <div class="bp-time"><b>Mọi lúc</b><span>Combo 2 giờ, 3 giờ</span></div>
+          <div class="bp-time"><b>11:00–22:00</b><span>Khung giờ linh hoạt cho combo 2 giờ, 3 giờ, áp dụng mỗi ngày</span></div>
           <div class="bp-time"><b>22:00</b><span>Nhận phòng qua đêm, trả 11:00</span></div>
           <div class="bp-time"><b>14:00</b><span>Nhận phòng ngày, trả 11:00 hôm sau</span></div>
         </div>
@@ -553,8 +544,8 @@ def branch_main(bi):
       <div class="bp-loc-card" data-reveal>
         <p class="eyebrow">Đường đến nhà</p>
         <h3 id="locT">{b['addr']}</h3>
-        <p>Mở Google Maps để chỉ đường. Đến nơi gọi hotline, bọn mình ra đón.</p>
-        <a class="btn magnetic" href="{b['map']}" target="_blank" rel="noopener">Mở Google Maps {ARROW}</a>
+        <p>Mở Google Maps để chỉ đường. Đến nơi gọi hotline, tụi mình ra đón.</p>
+        <a class="btn" href="{b['map']}" target="_blank" rel="noopener">Mở Google Maps {ARROW}</a>
       </div>
       <ul class="bp-loc-list" data-reveal>{near}</ul>
     </div>
@@ -609,7 +600,7 @@ def rooms_main():
     total = sum(len(b['rooms']) for b in B)
     slides = []
     for i, b in enumerate(B):
-        tiers = [t for t in TIERS if any(r['tier'] == t for r in b['rooms'])]
+        tiers = [t for t in TIERS if any(r['tier'] == t for r in b['rooms'])] or [r[0] for r in b['rows']]
         cnt = f'{len(b["rooms"])} phòng · {", ".join(tiers)}' if not b['soon'] else 'Đang hoàn thiện'
         btn = (f'<a class="rc-open" href="{b["slug"]}.html">Ghé xem trước {ARROW}</a>' if b['soon'] else
                f'<button class="rc-open" type="button" data-open="{i}" aria-haspopup="dialog">{OPEN_LABEL} {ARROW}</button>')
@@ -652,9 +643,9 @@ def rooms_main():
 
   <section class="section rp-outro">
     <div class="wrap rp-outro-in" data-reveal>
-      <p class="display">Ưng căn nào, <em>nhắn chi nhánh đó nhé.</em></p>
-      <p class="lede">Giá và phòng trống thay đổi theo giờ, nên mỗi chi nhánh sẽ báo bạn chính xác nhất qua Messenger, Zalo hoặc điện thoại.</p>
-      <a class="btn btn-solid magnetic" href="{HOME_URL}#lien-he">Liên hệ đặt phòng {ARROW}</a>
+      <p class="display">Ưng căn nào, <br><em>nhắn tụi mình nghen</em></p>
+      <p class="lede">Giá và phòng trống thay đổi theo giờ, tụi mình sẽ tư vấn chính xác nhất qua Messenger, Zalo hoặc Hotline</p>
+      <a class="btn btn-solid" href="{HOME_URL}#lien-he">Liên hệ đặt phòng {ARROW}</a>
     </div>
   </section>
 </main>
@@ -684,55 +675,60 @@ def page_rooms():
 
 
 # ---------------- FAQ (theo nội quy lưu trú) ----------------
+# <b class="key"> = quy định quan trọng, tô màu nổi bật
 FAQ = [
   ('nhan-tra-phong', 'Nhận & trả phòng', [
     ('Giờ nhận phòng và trả phòng là khi nào?',
-     '<p>Thời gian lưu trú được tính theo đúng khung giờ bạn đã đặt. Ví dụ bạn đặt từ 12:00 đến 15:00 thì nhận phòng lúc 12:00 và trả phòng lúc 15:00.</p>'),
+     '<p>Giờ nhận và trả phòng theo đúng khung giờ bạn đã đặt. Ví dụ đặt từ 12:00 đến 15:00 thì nhận phòng lúc 12:00 và trả phòng lúc 15:00</p>'),
+    ('Combo 2 giờ, 3 giờ áp dụng vào khung giờ nào?',
+     '<p>Giá combo theo giờ áp dụng trong khung giờ linh hoạt <b class="key">từ 11:00 đến 22:00</b> mỗi ngày. Sau 22:00, bạn chọn combo qua đêm 22:00–11:00</p>'),
     ('Mình muốn nhận phòng sớm hoặc trả phòng muộn hơn được không?',
-     '<p>Được, nếu phòng còn trống. Bạn nhắn chi nhánh trước để bọn mình sắp xếp. Phần thời gian thêm sẽ tính phụ thu theo giá niêm yết.</p>'),
+     '<p>Được, nếu phòng còn trống. Bạn nhắn chi nhánh trước để tụi mình sắp xếp, phần thời gian thêm tính theo giá niêm yết</p>'),
+    ('Trả phòng trễ có tính phụ thu không?',
+     '<p>Có. <b class="key">Trả phòng trễ từ 15 phút sẽ tính phụ thu</b>. Bạn cần thêm giờ thì nhắn chi nhánh sớm, tụi mình kiểm tra phòng trống và báo mức phí trước</p>'),
     ('Trả phòng sớm hơn giờ đã đặt thì có được giảm giá hay hoàn tiền không?',
-     '<p>Không. Khi bạn trả phòng sớm hơn khung giờ đã đặt, Q Home không điều chỉnh giá phòng và không hoàn tiền phần thời gian còn lại.</p>'),
+     '<p>Khi bạn trả phòng sớm hơn khung giờ đã đặt, Q Home <b class="key">không điều chỉnh giá và không hoàn tiền</b> phần thời gian còn lại</p>'),
     ('Nếu mình đến muộn hơn giờ nhận phòng thì sao?',
-     '<p>Bạn nhắn hoặc gọi báo chi nhánh trước là được, bọn mình vẫn giữ phòng cho bạn. Trường hợp đã quá giờ nhận phòng mà không có thông báo và không liên lạc được, Q Home có quyền huỷ đặt phòng, không hoàn cọc và nhường phòng cho lượt đặt khác.</p>'),
+     '<p>Bạn nhắn hoặc gọi báo chi nhánh trước là được, tụi mình vẫn giữ phòng cho bạn. Nếu đã quá giờ nhận phòng mà không có thông báo và không liên lạc được, Q Home có quyền <b class="key">huỷ đặt phòng, không hoàn cọc</b> và nhường phòng cho lượt đặt khác</p>'),
     ('Khi nhận phòng cần mang theo giấy tờ gì?',
-     '<p>Bạn làm thủ tục tại quầy lễ tân và xuất trình một giấy tờ tuỳ thân: CMND, CCCD hoặc hộ chiếu.</p>'),
+     '<p>Bạn làm thủ tục tại quầy lễ tân và xuất trình một giấy tờ tuỳ thân: <b class="key">CMND, CCCD hoặc hộ chiếu</b></p>'),
     ('Khi trả phòng có kiểm tra phòng không?',
-     '<p>Có. Sau khi bạn trả phòng, nhân viên sẽ kiểm tra tình trạng phòng. Nếu có hư hỏng hoặc mất mát tài sản, Q Home sẽ báo bạn và tính phí bồi thường vào hoá đơn cuối cùng.</p>'),
+     '<p>Có. Sau khi bạn trả phòng, nhân viên sẽ kiểm tra tình trạng phòng. Nếu cơ sở vật chất bị hư hỏng hoặc mất mát, Q Home sẽ thông báo và <b class="key">tính phí bồi thường</b> vào hoá đơn cuối cùng</p>'),
   ]),
   ('so-khach-phu-thu', 'Số khách & phụ thu', [
     ('Một phòng ở được mấy người?',
-     '<p>Mỗi phòng tiêu chuẩn cho 2 khách. Nếu đi đông hơn, bạn báo lễ tân trước, phụ thu <b>100.000đ cho mỗi người thêm</b>.</p>'),
+     '<p>Mỗi phòng dành cho 2 khách. Phụ thu tính từ khách thứ 3, <b class="key">100.000đ/khách, tối đa thêm 1 khách</b> mỗi phòng. Bạn báo chi nhánh trước khi đến nghen</p>'),
     ('Bạn bè ghé chơi có tính phí không?',
-     '<p>Bạn bè hoặc người thân ghé thăm từ 2 tiếng trở lên sẽ phụ thu <b>100.000đ</b>. Ghé dưới 2 tiếng thì không tính phí.</p>'),
+     '<p>Bạn bè hoặc người thân ghé thăm từ 2 tiếng trở lên phụ thu <b class="key">100.000đ</b>. Ghé dưới 2 tiếng thì không tính phí</p>'),
     ('Trẻ em có tính phí không?',
-     '<p>Trẻ em dưới 6 tuổi được miễn phí khi ở chung phòng với người lớn.</p>'),
+     '<p>Trẻ em dưới 6 tuổi được miễn phí khi ở chung phòng với người lớn</p>'),
     ('Q Home có giường phụ không?',
-     '<p>Có. Bạn báo trước khi đến để bọn mình chuẩn bị. Phụ thu <b>100.000đ cho mỗi giường phụ</b>.</p>'),
+     '<p>Có. Bạn báo trước khi đến để tụi mình chuẩn bị, phụ thu <b class="key">100.000đ/giường phụ</b></p>'),
   ]),
   ('noi-quy', 'Nội quy trong phòng', [
     ('Có được hút thuốc trong phòng không?',
-     '<p>Không. Q Home không cho phép hút thuốc, sử dụng chất kích thích hoặc các chất cấm trong phòng.</p>'),
-    ('Mình muốn tổ chức sinh nhật hoặc tiệc nhỏ trong phòng được không?',
-     '<p>Bạn cần nhắn chi nhánh để được Q Home chấp thuận trước. Phòng không dùng để tổ chức tiệc tùng hoặc sự kiện khi chưa được đồng ý.</p>'),
+     '<p><b class="key">Không hút thuốc trong phòng</b>. Q Home cũng không cho phép sử dụng chất kích thích hoặc các chất cấm</p>'),
+    ('Có được tổ chức tiệc trong phòng không?',
+     '<p>Phòng <b class="key">không dùng để tổ chức tiệc hoặc sự kiện</b> khi chưa được Q Home đồng ý. Bạn nhắn chi nhánh trước để được tư vấn</p>'),
     ('Có giờ yên tĩnh không?',
-     '<p>Có. Từ 22:00 đến 08:00, bạn giữ yên lặng giúp bọn mình để mọi phòng đều được nghỉ ngơi trọn vẹn.</p>'),
+     '<p>Mỗi vị khách đến Q Home đều cần một không gian yên tĩnh để nghỉ ngơi. Bạn hạn chế tiếng ồn giúp tụi mình trong suốt thời gian lưu trú, <b class="key">đặc biệt từ 22:00 đến 08:00</b></p>'),
     ('Mang thú cưng theo được không?',
-     '<p>Rất tiếc là không. Q Home hiện chưa nhận thú cưng.</p>'),
+     '<p>Rất tiếc là Q Home hiện <b class="key">chưa nhận thú cưng</b></p>'),
     ('Có được mang đồ ăn, thức uống từ bên ngoài vào không?',
-     '<p>Được. Bạn cứ mang theo món mình thích, chỉ cần giữ phòng sạch sẽ giúp bọn mình.</p>'),
+     '<p>Có. Bạn có thể mang theo món mình thích, chỉ cần giữ phòng sạch sẽ giúp tụi mình</p>'),
     ('Mình cần lưu ý gì để giữ phòng?',
-     '<p>Bạn giữ vệ sinh chung, bảo quản đồ đạc trong phòng và tránh làm hư hỏng hoặc thất lạc. Mọi hư hỏng, mất mát sẽ được tính phí bồi thường khi trả phòng.</p>'),
+     '<p>Bạn giữ vệ sinh chung, bảo quản đồ đạc và tránh làm hư hỏng, thất lạc cơ sở vật chất của Q Home. Mọi hư hỏng, mất mát sẽ <b class="key">tính phí bồi thường</b> khi trả phòng</p>'),
   ]),
   ('huy-phong', 'Huỷ & dời lịch', [
     ('Huỷ phòng có mất phí không?',
-     '<p>Tuỳ thời điểm bạn báo huỷ so với giờ nhận phòng:</p><ul><li><b>Từ 72 tiếng trở lên:</b> huỷ miễn phí, và được hỗ trợ dời lịch trong vòng 2 tuần tính từ ngày huỷ.</li><li><b>Trong vòng 48 tiếng:</b> không hoàn cọc, chỉ hỗ trợ dời lịch trong vòng 2 tuần tính từ thời điểm đặt phòng.</li><li><b>Trong vòng 12 tiếng:</b> không hoàn cọc và không dời lịch.</li></ul>'),
+     '<p>Tuỳ thời điểm bạn báo huỷ so với giờ nhận phòng:</p><ul><li><b class="key">Từ 72 tiếng trở lên:</b> huỷ miễn phí, hỗ trợ dời lịch trong vòng 2 tuần tính từ ngày huỷ</li><li><b class="key">Trong vòng 48 tiếng:</b> không hoàn cọc, hỗ trợ dời lịch trong vòng 2 tuần tính từ ngày huỷ</li><li><b class="key">Trong vòng 12 tiếng:</b> không hoàn cọc và không dời lịch</li></ul>'),
     ('Mình muốn dời lịch thay vì huỷ thì sao?',
-     '<p>Bạn nhắn chi nhánh càng sớm càng tốt. Nếu báo trước giờ nhận phòng hơn 12 tiếng, bạn được dời lịch trong vòng 2 tuần. Trong vòng 12 tiếng trước giờ nhận phòng thì Q Home không hỗ trợ dời lịch.</p>'),
+     '<p>Bạn nhắn chi nhánh càng sớm càng tốt. Báo trước giờ nhận phòng hơn 12 tiếng, bạn được dời lịch trong vòng 2 tuần. Trong vòng 12 tiếng trước giờ nhận phòng, Q Home <b class="key">không hỗ trợ dời lịch</b></p>'),
   ]),
 ]
-FEES = [('Thêm người', '100.000đ', 'mỗi người, quá 2 khách'), ('Khách ghé thăm', '100.000đ', 'từ 2 tiếng trở lên'), ('Giường phụ', '100.000đ', 'mỗi giường'), ('Trẻ dưới 6 tuổi', 'Miễn phí', 'ở chung với người lớn')]
+FEES = [('Khách thứ 3', '100.000đ', 'tối đa thêm 1 khách'), ('Khách ghé thăm', '100.000đ', 'từ 2 tiếng trở lên'), ('Trả phòng trễ', 'Có phụ thu', 'từ 15 phút'), ('Trẻ dưới 6 tuổi', 'Miễn phí', 'ở chung với người lớn')]
 CANCEL = [('Từ 72 tiếng trở lên', 'trước giờ nhận phòng', 'Huỷ miễn phí', 'Dời lịch trong 2 tuần kể từ ngày huỷ', 'ok'),
-          ('Trong vòng 48 tiếng', 'trước giờ nhận phòng', 'Không hoàn cọc', 'Dời lịch trong 2 tuần kể từ lúc đặt', 'mid'),
+          ('Trong vòng 48 tiếng', 'trước giờ nhận phòng', 'Không hoàn cọc', 'Dời lịch trong 2 tuần kể từ ngày huỷ', 'mid'),
           ('Trong vòng 12 tiếng', 'trước giờ nhận phòng', 'Không hoàn cọc', 'Không dời lịch', 'no')]
 
 def faq_main():
@@ -752,7 +748,7 @@ def faq_main():
       <nav class="crumbs" aria-label="Vị trí trang" data-load><a href="{HOME_URL}">Trang chủ</a><span aria-hidden="true">/</span><span aria-current="page">Hỏi đáp</span></nav>
       <p class="eyebrow" data-load>Hỏi đáp · Nội quy lưu trú</p>
       <h1 class="display"><span class="line"><span>Hỏi gì,</span></span><span class="line"><span><span class="ital">Q Home cũng trả lời.</span></span></span></h1>
-      <p class="lede" data-load>Những điều bạn hay thắc mắc trước khi về nhà: giờ nhận phòng, phụ thu, nội quy và chính sách huỷ. Tất cả gói gọn từ nội quy lưu trú của Q Home.</p>
+      <p class="lede" data-load>Những điều bạn hay thắc mắc trước khi về nhà: giờ nhận phòng, phụ thu, nội quy và chính sách huỷ</p>
       <label class="fq-search" data-load><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><input type="search" id="fqSearch" placeholder="Tìm nhanh, ví dụ: thú cưng, huỷ phòng, giường phụ…" aria-label="Tìm câu hỏi"></label>
     </div>
   </section>
@@ -772,9 +768,9 @@ def faq_main():
 
   <section class="section fq-outro">
     <div class="wrap fq-outro-in" data-reveal>
-      <p class="display">Chưa thấy câu bạn cần? <em>Nhắn bọn mình nhé.</em></p>
-      <p class="lede">Mỗi chi nhánh trực Messenger, Zalo và điện thoại 24/7. Nội dung trên theo nội quy lưu trú hiện hành, chi nhánh sẽ xác nhận lại khi bạn đặt phòng.</p>
-      <a class="btn btn-solid magnetic" href="{HOME_URL}#lien-he">Liên hệ chi nhánh {ARROW}</a>
+      <p class="display">Chưa thấy thông tin bạn cần? <br><em>Nhắn tụi mình nghen</em></p>
+      <p class="lede">Mỗi chi nhánh đều có nhân viên hỗ trợ 24/7, nội quy lưu trú chi tiết sẽ được gửi và xác nhận trong quá trình bạn đặt phòng</p>
+      <a class="btn btn-solid" href="{HOME_URL}#lien-he">Liên hệ chi nhánh {ARROW}</a>
     </div>
   </section>
 </main>"""
@@ -791,16 +787,16 @@ def page_faq():
 
 # ---------------- write ----------------
 os.makedirs(f'{ROOT}/site/assets/img', exist_ok=True)
-css = open(f'{ROOT}/src/base.css', encoding='utf-8').read() + open(f'{ROOT}/src/story.css', encoding='utf-8').read() + open(f'{ROOT}/src/rooms.css', encoding='utf-8').read() + open(f'{ROOT}/src/branch.css', encoding='utf-8').read() + open(f'{ROOT}/src/roomspage.css', encoding='utf-8').read() + open(f'{ROOT}/src/faq.css', encoding='utf-8').read() + open(f'{ROOT}/src/admin_bridge.css', encoding='utf-8').read()
+css = open(f'{ROOT}/src/base.css', encoding='utf-8').read() + open(f'{ROOT}/src/story.css', encoding='utf-8').read() + open(f'{ROOT}/src/rooms.css', encoding='utf-8').read() + open(f'{ROOT}/src/branch.css', encoding='utf-8').read() + open(f'{ROOT}/src/roomspage.css', encoding='utf-8').read() + open(f'{ROOT}/src/faq.css', encoding='utf-8').read() + open(f'{ROOT}/src/feedback.css', encoding='utf-8').read() + open(f'{ROOT}/src/admin_bridge.css', encoding='utf-8').read()
 open(f'{ROOT}/site/assets/style.css', 'w', encoding='utf-8').write(css)
 js = open(f'{ROOT}/src/main.js', encoding='utf-8').read().replace('/*__BRANCHES__*/[]', json.dumps(CT.js_data(B), ensure_ascii=False))
 open(f'{ROOT}/site/assets/main.js', 'w', encoding='utf-8').write(js)
-home = page_home(); story = page_story(); rooms = page_rooms(); faq = page_faq()
+home, story, rooms, faq = (trim_dots(x) for x in (page_home(), page_story(), page_rooms(), page_faq()))
 open(f'{ROOT}/site/index.html', 'w', encoding='utf-8').write(home)
 open(f'{ROOT}/site/cau-chuyen.html', 'w', encoding='utf-8').write(story)
 open(f'{ROOT}/site/phong.html', 'w', encoding='utf-8').write(rooms)
 open(f'{ROOT}/site/faq.html', 'w', encoding='utf-8').write(faq)
-branch_pages = [(b['slug'] + '.html', page_branch(i), None) for i, b in enumerate(B)]
+branch_pages = [(b['slug'] + '.html', trim_dots(page_branch(i)), None) for i, b in enumerate(B)]
 # nội dung hiệu lực cho trang quản trị + danh sách trang
 os.makedirs(f'{ROOT}/site/admin', exist_ok=True)
 json.dump(C, open(f'{ROOT}/site/admin/content.json', 'w', encoding='utf-8'), ensure_ascii=False)
@@ -822,6 +818,7 @@ for x in json.load(open(f'{ROOT}/src/branches.json', encoding='utf-8')):
     # tìm chi nhánh hiện tại cùng số điện thoại (định danh không đổi khi đổi tên)
     hit = next((b for b in B if b['phone'] == re.sub(r'\D', '', x['phone'])), None)
     if hit: _redir.append(f'/{o}.html  /{hit["slug"]}.html  301')
+if 'ba-thang-hai' in _cur: _redir += ['/3-2.html  /ba-thang-hai.html  301', '/3-2  /ba-thang-hai.html  301']
 open(f'{ROOT}/site/_redirects', 'w', encoding='utf-8').write('\n'.join(_redir) + ('\n' if _redir else ''))
 # xoá trang chi nhánh cũ không còn dùng
 keep = {'index.html', 'cau-chuyen.html', 'phong.html', 'faq.html'} | {n for n, _, _ in branch_pages}

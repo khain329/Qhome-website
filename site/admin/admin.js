@@ -173,7 +173,9 @@ async function loadContent() {
   let c = null;
   if (DEMO) { try { c = JSON.parse(localStorage.getItem('qh-demo-content') || 'null'); } catch (e) {} }
   else { const r = await fetch('/api/content', { cache: 'no-store' }).catch(() => null); if (r && r.ok) c = await r.json(); }
-  if (!c) { const r = await fetch('content.json', { cache: 'no-store' }); c = await r.json(); }
+  /* nội dung đi kèm bản web đang chạy; nếu mới hơn (rev lớn hơn) bản đã lưu thì dùng bản mới */
+  const shipped = await fetch('content.json', { cache: 'no-store' }).then(r => r.json()).catch(() => null);
+  if (shipped && (!c || (+c.rev || 0) < (+shipped.rev || 0))) { c = shipped; c.updated = 'rev-' + shipped.rev; }
   c.pages = c.pages || {}; c.branches = c.branches || [];
   applyOrder(c);
   S.published = JSON.stringify(c);
@@ -343,7 +345,7 @@ function wireSlot(el, key) {
 function renderBranch(i) {
   const b = S.content.branches[i]; if (!b) return go('help');
   b.rows = b.rows || []; b.notes = b.notes || []; b.feat = b.feat || []; b.rooms = b.rooms || []; b.cover = b.cover || {};
-  const tiers = [...new Set([...b.rows.map(r => r[0]).filter(Boolean), ...TIERS])];
+  const tiers = [...new Set([...b.rows.map(r => r[0]).filter(Boolean), ...b.rooms.map(r => r.tier).filter(Boolean), ...TIERS])];
   $('#view').innerHTML = `
   <div class="be"><div class="be-in">
     <div class="be-head"><span class="sw" style="--d:${esc(b.color)}"></span><div><p class="eyebrow">Chi nhánh ${String(i + 1).padStart(2, '0')}</p><h1>${esc(b.name)}</h1></div><div class="be-order"><span class="muted">Thứ tự</span><button class="icon" type="button" id="brUp" aria-label="Đưa chi nhánh lên trước" ${i === 0 ? 'disabled' : ''}><svg><use href="#i-up"/></svg></button><button class="icon" type="button" id="brDown" aria-label="Đưa chi nhánh xuống sau" ${i === S.content.branches.length - 1 ? 'disabled' : ''}><svg><use href="#i-down"/></svg></button></div></div>

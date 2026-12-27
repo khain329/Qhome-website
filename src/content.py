@@ -6,13 +6,16 @@ ROOT = os.environ.get('QH_ROOT', os.path.dirname(os.path.dirname(os.path.abspath
 FACEBOOK_URL = "https://www.facebook.com/qhome.booking"
 ARROW = '<svg><use href="#arrow"/></svg>'
 
-DEFAULT_COVER = {'p-bc3': 'bc3', 'p-svh': 'svh', 'p-32': '32', 'p-ldh': 'ldh', 'p-tqd': 'tqd'}
+DEFAULT_COVER = {'Bàu Cát': 'phong/bc-304', 'Sư Vạn Hạnh': 'phong/svh-402', 'Ba Tháng Hai': 'phong/32-401', 'Lê Đại Hành': 'phong/ldh-101', 'Thích Quảng Đức': 'phong/tqd-402'}
+# Mỗi lần nội dung mặc định trong mã nguồn được cập nhật lớn thì tăng số này.
+# Nội dung /admin lưu trước đó (rev nhỏ hơn) sẽ nhường cho bản mới; những lần lưu /admin sau đó lại được ưu tiên như bình thường.
+CONTENT_REV = 2
 DEFAULT_TEXT = {
     'Bàu Cát': ('Sáng, sạch và đầy màu', 'Phòng trắng sáng, đầu giường nhung và gạch ốp mỗi phòng một màu: đỏ, hồng, xanh rêu, xanh navy. 10 phòng Deluxe và Premium.'),
-    'Sư Vạn Hạnh': ('Rộng rãi, tối giản, có bồn tắm', 'Phòng rộng 20–32m², tường trắng, sàn gỗ và tranh nghệ thuật. Ba phòng Suite có bồn tắm nằm và ban công.'),
+    'Sư Vạn Hạnh': ('Rộng rãi, tối giản, có bồn tắm', 'Phòng rộng 20–32m², tường trắng, sàn gỗ và tranh nghệ thuật. Ba phòng Suite có bồn tắm thư giãn và ban công.'),
     'Ba Tháng Hai': ('Một khu vườn trong phòng', 'Gương lượn sóng, tường sọc và ban công ở hầu hết các phòng. Suite 401 có bồn tắm đá giữa vườn cây. Chi nhánh duy nhất có đủ bốn hạng phòng.'),
-    'Lê Đại Hành': ('Ấm như phòng khách nhà mình', 'Sofa xanh rêu, rèm vải mỏng và đèn ngủ vàng. Gần gũi, giản dị, ở Phường Phú Thọ.'),
-    'Thích Quảng Đức': ('Mỗi phòng một sắc màu', 'Tường hồng, cam, xanh rêu và máy chiếu 100 inch. Có bếp chung, bãi đậu xe hơi và khu vườn có ghế ngồi, trong hẻm yên tĩnh ở Phường Đức Nhuận.'),
+    'Lê Đại Hành': ('Sang trọng với gam màu Burgundy', 'Diện mạo mới với trần đỏ rượu vang và tường sọc. Mỗi phòng có Smart TV 65 inch, sofa riêng và gam màu mới mẻ.'),
+    'Thích Quảng Đức': ('Mỗi phòng một sắc màu', 'Tường hồng, cam, xanh rêu và máy chiếu 100 inch. Có bãi đậu xe hơi, trong hẻm yên tĩnh ở Phường Đức Nhuận.'),
 }
 TIERS = ['Standard', 'Deluxe', 'Premium', 'Suite']
 
@@ -51,15 +54,15 @@ def default_branches():
     out = []
     for b in raw:
         tag, desc = DEFAULT_TEXT.get(b['name'], ('', ''))
-        cover = DEFAULT_COVER.get(b['v'])
+        cover = DEFAULT_COVER.get(b['name'])
         out.append({
             'name': b['name'], 'dist': b['dist'], 'addr': b['addr'], 'phone': b['phone'], 'map': b['map'],
             'color': b['c'], 'tagline': tag, 'desc': desc, 'soon': not b['rooms'],
             'cover': {'src': f'assets/img/{cover}.webp' if cover else '', 'x': 50, 'y': 50, 'z': 1},
             'rows': b['rows'], 'notes': b['notes'], 'feat': b['feat'],
             'rooms': [{'no': r['no'], 'tier': r['tier'], 'm2': r['m2'], 'ar': r['ar'],
-                       'poster': {'src': f'assets/img/rooms/r{r["v"][2:]}.webp'},
-                       'thumb': {'src': f'assets/img/thumbs/t{r["v"][2:]}.webp', 'x': 50, 'y': 50, 'z': 1}} for r in b['rooms']],
+                       'poster': {'src': f'assets/img/phong/{r["img"]}.webp' if r.get('img') else f'assets/img/rooms/r{r["v"][2:]}.webp'},
+                       'thumb': {'src': f'assets/img/phong/{r["img"]}-t.webp' if r.get('img') else f'assets/img/thumbs/t{r["v"][2:]}.webp', 'x': 50, 'y': 50, 'z': 1}} for r in b['rooms']],
         })
     return out
 
@@ -85,10 +88,13 @@ def load_content():
     if os.path.exists(p):
         try: data = json.load(open(p, encoding='utf-8'))
         except Exception as e: print('content.json lỗi, dùng mặc định:', e)
+    if data and int(data.get('rev') or 0) < CONTENT_REV:
+        print(f'content.json là bản cũ (rev {data.get("rev") or 0} < {CONTENT_REV}): dùng nội dung mới trong mã nguồn')
+        data = {}
     flag = data.get('branchOrder')
     branches = apply_order(data.get('branches') or default_branches(), flag)
     pages = data.get('pages') or {}
-    return {'version': 1, 'branches': branches, 'pages': pages, 'updated': data.get('updated'), 'branchOrder': flag if flag == 'manual' else 'v1'}
+    return {'version': 1, 'rev': CONTENT_REV, 'branches': branches, 'pages': pages, 'updated': data.get('updated'), 'branchOrder': flag if flag == 'manual' else 'v1'}
 
 
 def normalize(branches):
@@ -158,8 +164,8 @@ def widget(B):
   </div>
   <div class="cw-panel" id="cwChat" role="dialog" aria-labelledby="cwChatT" hidden>
     <div class="cw-head"><div><p class="cw-eyebrow">Nhắn tin</p><p class="cw-title" id="cwChatT">Nhắn cho chi nhánh nào?</p></div><button class="cw-x" type="button" data-cw-close aria-label="Đóng"><svg><use href="#i-close"/></svg></button></div>
-    <a class="cw-mess" href="https://m.me/qhome.booking" target="_blank" rel="noopener"><span class="cw-ic cw-ic-mess"><svg><use href="#i-chat"/></svg></span><span class="cw-t"><b>Messenger fanpage</b><small>Fanpage chung của Q Home</small></span><svg class="cw-go"><use href="#arrow"/></svg></a>
     <ul class="cw-list">{chat}</ul>
+    <a class="cw-mess" href="https://m.me/qhome.booking" target="_blank" rel="noopener"><span class="cw-ic cw-ic-mess"><svg><use href="#i-chat"/></svg></span><span class="cw-t"><b>Messenger fanpage</b><small>Fanpage chung của Q Home</small></span><svg class="cw-go"><use href="#arrow"/></svg></a>
   </div>
   <div class="cw-btns">
     <button class="btn btn-solid cw-book" type="button" id="cwBookBtn" aria-expanded="false" aria-controls="cwChat">Đặt ngay</button>
@@ -170,7 +176,7 @@ def widget(B):
 
 
 def hotlines(B):
-    return ''.join(f'''<li>{dot(b)}<span class="hl-name"><b>{esc(b["name"])}</b><small>{esc(b["addr"])}</small></span><span class="hl-phone">{esc(b["phoneTxt"])}</span><span class="hl-act"><button class="copy-btn" type="button" data-copy="{b["phone"]}">Sao chép</button><a class="copy-btn" href="tel:{b["phone"]}">Gọi</a><a class="copy-btn" href="https://zalo.me/{b["phone"]}" target="_blank" rel="noopener">Zalo</a></span></li>''' for b in B)
+    return ''.join(f'''<li>{dot(b)}<span class="hl-name"><b>{esc(b["name"])}</b><small>{esc(b["addr"])}</small></span><span class="hl-phone">{esc(b["phoneTxt"])}</span><span class="hl-act"><a class="copy-btn is-main" href="https://zalo.me/{b["phone"]}" target="_blank" rel="noopener">Đặt qua Zalo</a><a class="copy-btn" href="tel:{b["phone"]}">Gọi</a><button class="copy-btn" type="button" data-copy="{b["phone"]}">Sao chép</button></span></li>''' for b in B)
 
 
 def br_tabs(B):
